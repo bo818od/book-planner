@@ -1,0 +1,26 @@
+.env
+__pycache__/
+.venv/
+
+reading-logs.db*
+reading-plans.db*
+
+# Local credentials and generated files
+.env.*
+!.env.example
+credentials.json
+token.json
+service-account*.json
+client_secret*.json
+*.pem
+*.key
+*.pfx
+*.sqlite*
+*.db
+*.db-*
+node_modules/
+scene/encoder/
+scene/frames/
+scene/shelf-frames/
+scene/*.mp4
+scene/*.webp

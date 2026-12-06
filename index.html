@@ -1,0 +1,2549 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOOK:plan</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M20%207h31a5%205%200%200%201%205%205v35H20a6%206%200%200%200%200%2012h34v-4H20a2%202%200%200%201%200-4h36a4%204%200%200%200%204-4V12a9%209%200%200%200-9-9H20A10%2010%200%200%200%2010%2013v36a10%2010%200%200%200%2010%2010V7z%22%20fill%3D%22%23202e28%22%2F%3E%3Cpath%20d%3D%22M34%208h13v29l-6.5-4.7L34%2037z%22%20fill%3D%22%23c46b4e%22%2F%3E%3Cpath%20d%3D%22M27%2017v20%22%20stroke%3D%22%23202e28%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M27%2043h20%22%20stroke%3D%22%23202e28%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<style>
+  @font-face {
+    font-family:"RIDI Batang";
+    src:url("/assets/fonts/RIDIBatang.otf") format("opentype");
+    font-style:normal;
+    font-weight:400;
+    font-display:swap;
+  }
+  :root {
+    --accent:#325d50;
+    --paper:#edf2eb;
+    --ink:#232b27;
+    --muted:#54645b;
+    --line:color-mix(in srgb,var(--accent) 16%,#fff);
+    --surface:#fff;
+    --wash:color-mix(in srgb,var(--paper) 48%,#fff);
+    font-family:"RIDI Batang","Batang",serif;
+    line-height:1.5;
+    color:var(--ink);
+    background:var(--paper);
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:linear-gradient(165deg,#ffffff70,transparent 440px); word-break:keep-all; overflow-wrap:anywhere; }
+  main { width:min(1160px,100% - 48px); margin:0 auto 40px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; padding:26px 0 20px; }
+  .header-brand { display:flex; align-items:center; gap:clamp(10px,1.7vw,19px); min-width:0; max-width:100%; }
+  .brand { flex:none; display:inline-flex; align-items:center; gap:10px; color:#202e28; white-space:nowrap; }
+  .brand-name { font-family:system-ui,sans-serif; font-size:clamp(1.6rem,3.3vw,2.05rem); font-weight:800; letter-spacing:-.045em; line-height:1; }
+  .brand-colon { display:inline-block; margin:0 .07em; color:#a44e34; }
+  .brand-plan { font-weight:500; letter-spacing:-.04em; }
+  .header-shelf {
+    display:flex;
+    align-items:flex-end;
+    gap:3px;
+    max-width:min(230px,32vw);
+    min-width:0;
+    padding:2px 1px 3px;
+    border-bottom:1px solid color-mix(in srgb,var(--accent) 28%,transparent);
+    overflow-x:auto;
+    scrollbar-width:none;
+  }
+  .header-shelf[hidden] { display:none; }
+  .spine {
+    flex:none;
+    width:var(--spine-width);
+    height:var(--spine-height);
+    border-radius:2px 3px 2px 2px;
+    border:1px solid #202e2824;
+    box-shadow:inset 2px 0 #ffffff40;
+    background:var(--spine-color);
+  }
+  .spine:nth-child(4n+1) { --spine-color:#648476; }
+  .spine:nth-child(4n+2) { --spine-color:#bb846e; }
+  .spine:nth-child(4n+3) { --spine-color:#a3ad8e; }
+  .spine:nth-child(4n) { --spine-color:#43675a; }
+  .topbar nav { display:flex; flex-wrap:wrap; gap:4px; }
+  .topbar a { color:var(--muted); text-decoration:none; padding:8px 11px; border-radius:8px; font-size:.85rem; }
+  .topbar a:hover, .topbar a:focus-visible { color:var(--accent); background:var(--surface); }
+  h1,h2,p { margin:0; }
+  h1 { font-size:clamp(1.35rem,3vw,1.85rem); letter-spacing:-.045em; }
+  h2,h3,strong { font-weight:500; }
+  h2 { font-size:1.06rem; letter-spacing:-.025em; }
+  .dashboard { display:grid; grid-template-columns:minmax(0,1fr); gap:18px; }
+  .panel { background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:22px; box-shadow:0 8px 25px #192c2210; }
+  #book {
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr);
+    gap:15px 20px;
+    align-content:center;
+    min-height:220px;
+    background:linear-gradient(120deg,var(--wash),white 75%);
+  }
+  .book-info { align-self:center; display:grid; gap:7px; min-width:0; }
+  .book-actions { display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; }
+  #change-edition,#nearby-libraries { font-size:.8rem; padding:6px 9px; }
+  #book.is-empty { grid-template-columns:1fr; }
+  #book.is-empty #placeholder,#book.is-empty #author { display:none; }
+  #title,#summary { word-break:keep-all; overflow-wrap:anywhere; text-wrap:pretty; }
+  #title { font-size:clamp(1.32rem,2.6vw,2rem); line-height:1.18; letter-spacing:-.05em; }
+  #book-progress { grid-column:1/-1; }
+  #book-progress[hidden] { display:none; }
+  .progress-copy { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:4px 10px; margin-bottom:8px; }
+  #progress { font-size:.9rem; font-weight:500; }
+  #progress-count { color:var(--muted); font-size:.8rem; font-variant-numeric:tabular-nums; }
+  #progress-bar { display:block; width:100%; height:7px; border:0; border-radius:999px; overflow:hidden; appearance:none; background:var(--line); }
+  #progress-bar::-webkit-progress-bar { background:var(--line); }
+  #progress-bar::-webkit-progress-value { background:var(--accent); border-radius:999px; }
+  #progress-bar::-moz-progress-bar { background:var(--accent); border-radius:999px; }
+  .calendar-row {
+    grid-column:1/-1;
+    display:grid;
+    grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);
+    gap:18px;
+    align-items:start;
+  }
+  #calendar-panel,#goal-history-panel { min-width:0; }
+  #goal-history-panel { container-type:inline-size; }
+  @container (max-width:420px) { .goal-history-target { display:none; } }
+  @media (max-width:870px) {
+    .calendar-row { grid-template-columns:minmax(0,1fr); }
+  }
+  @media (max-width:690px) { .calendar-row { gap:12px; } }
+  #results { grid-column:1/-1; }
+  #results:not(:has(#choices > *)), #library-panel[hidden] { display:none; }
+  #library-panel { grid-column:1/-1; min-width:0; }
+  #library-use-location { margin-top:10px; }
+  #cover,#placeholder { width:108px; height:150px; border-radius:5px 9px 9px 5px; object-fit:contain; background:var(--wash); }
+  #placeholder { background:var(--paper); border-left:5px solid var(--accent); }
+  #cover[hidden],#placeholder[hidden] { display:none; }
+  #author,#summary,#calendar-note { color:var(--muted); font-size:.91rem; }
+  #summary,#calendar-note { line-height:1.55; }
+  .calendar-heading { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; }
+  .monthbar { display:flex; align-items:center; gap:9px; }
+  #month { min-width:106px; text-align:center; font-size:.93rem; font-variant-numeric:tabular-nums; }
+  .monthbar button { width:35px; height:35px; padding:0; font-size:1.2rem; }
+  button, input, select { font:inherit; }
+  button { cursor:pointer; border:1px solid var(--line); background:var(--surface); border-radius:9px; color:var(--ink); padding:8px 12px; }
+  button:hover:not(:disabled) { border-color:var(--accent); }
+  button:disabled { cursor:default; }
+  .primary { background:var(--accent); color:white; border-color:var(--accent); font-weight:500; white-space:nowrap; }
+  .grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px; }
+  .weekday { text-align:center; color:var(--muted); font-size:.8rem; padding:7px 0; }
+  .day { min-width:0; min-height:72px; padding:9px; text-align:left; display:flex; flex-direction:column; gap:5px; background:var(--wash); font-variant-numeric:tabular-nums; }
+  .day:disabled { color:#66726d; }
+  .day.today { outline:2px solid var(--accent); outline-offset:-2px; }
+  .day.logged { background:var(--paper); border-color:var(--line); color:var(--accent); font-weight:500; }
+  .day.planned small { color:var(--accent); }
+  .day small { display:flex; flex-wrap:wrap; align-items:baseline; column-gap:.26em; row-gap:0; max-width:100%; font-size:.72rem; line-height:1.35; }
+  .day small span { white-space:nowrap; }
+  .day small .day-amount { min-width:0; max-width:100%; overflow:hidden; text-overflow:ellipsis; }
+  .day small .day-state { color:var(--muted); }
+  .day-heading { display:flex; align-items:center; justify-content:space-between; gap:3px; width:100%; min-height:22px; flex:none; }
+  .day-number { font-size:.85rem; line-height:1; }
+  .reading-mark { flex:none; width:20px; height:20px; color:var(--accent); pointer-events:none; }
+  .reading-mark path { fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; }
+  .calendar-legend { display:flex; flex-wrap:wrap; gap:4px 12px; color:var(--muted); font-size:.79rem; margin-top:8px; }
+  .calendar-legend b { color:var(--accent); font-family:system-ui,sans-serif; }
+  #record-history { display:grid; gap:7px; margin-top:14px; }
+  #record-history:empty,#record-form[hidden] { display:none; }
+  .day-history { display:grid; gap:3px; padding:9px 11px; border-radius:8px; background:var(--wash); overflow-wrap:anywhere; }
+  .day-history small { color:var(--muted); }
+  #calendar-note { margin-top:12px; }
+  #goals { min-height:208px; display:grid; align-content:start; gap:12px; }
+  #goal-form {
+    display:grid;
+    gap:0;
+    margin:0;
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:#fff;
+  }
+  #goal-form:focus-within { border-color:var(--accent); box-shadow:0 0 0 2px var(--paper); }
+  #goal {
+    width:100%;
+    min-height:124px;
+    padding:13px 14px 7px;
+    border:0;
+    border-radius:12px;
+    outline:none;
+    background:transparent;
+    color:var(--ink);
+    font:inherit;
+    line-height:1.55;
+    resize:vertical;
+  }
+  #goal::placeholder { color:var(--muted); }
+  .goal-actions { display:flex; justify-content:flex-end; padding:2px 10px 10px; }
+  #submit-goal { min-height:40px; padding-inline:15px; }
+  #submit-goal:disabled { opacity:.65; }
+  #goal-followup { display:grid; gap:9px; padding:12px; border:1px solid var(--line); border-radius:12px; background:var(--wash); }
+  #goal-followup[hidden] { display:none; }
+  .goal-presets { display:flex; flex-wrap:wrap; gap:6px; }
+  .goal-presets button { padding:6px 9px; font-size:.85rem; }
+  #goal-detail-form { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) auto; gap:6px; margin:0; }
+  #goal-detail-form input, #goal-detail-form select { width:100%; background:var(--surface); padding:7px; }
+  #goal-detail-form button { padding:7px 9px; }
+  #goal-detail-error { grid-column:1/-1; }
+  #goal-plan { border-top:1px solid var(--line); padding-top:13px; }
+  #goal-plan h3 { margin:0 0 9px; font-size:.84rem; color:var(--muted); }
+  .goal-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:0; }
+  .goal-metrics > div { min-width:0; border-radius:8px; padding:9px 10px; background:var(--paper); }
+  .goal-metrics dt { color:var(--muted); font-size:.76rem; margin-bottom:4px; white-space:nowrap; }
+  .goal-metrics dd { margin:0; font-size:clamp(.87rem,1.6vw,1.05rem); font-weight:500; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #goal-plan[hidden], #reply:empty { display:none; }
+  form { display:flex; gap:8px; margin-top:12px; }
+  input,select { min-width:0; padding:9px 10px; border:1px solid var(--line); border-radius:8px; }
+  #reply { color:var(--muted); white-space:pre-line; line-height:1.55; overflow-wrap:anywhere; }
+  #choices { display:grid; gap:12px; margin-top:14px; grid-template-columns:repeat(auto-fill,minmax(min(100%,155px),1fr)); }
+  .edition { display:grid; grid-template-rows:auto 1fr; align-items:start; gap:11px; padding:10px; text-align:left; }
+  .edition-cover { display:block; width:100%; aspect-ratio:3/4; border-radius:7px; background:var(--wash); object-fit:contain; }
+  .edition-placeholder { display:grid; place-items:center; font-size:.78rem; color:var(--muted); text-align:center; }
+  .edition-placeholder.cover-fallback {
+    align-content:center;
+    gap:10px;
+    padding:14px;
+    border-left:4px solid var(--accent);
+    background:linear-gradient(155deg,var(--paper),white);
+  }
+  .cover-fallback strong { color:var(--ink); font-size:.95rem; overflow-wrap:anywhere; }
+  .cover-fallback small { color:var(--muted); }
+  .edition-cover[hidden] { display:none; }
+  .edition-meta { display:grid; gap:4px; min-width:0; overflow-wrap:anywhere; }
+  .edition-meta small { color:var(--muted); }
+  #libraries { margin-top:12px; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:8px; }
+  #libraries.nearby {
+    grid-template-columns:repeat(5,minmax(155px,1fr));
+    overflow-x:auto;
+    padding:2px 2px 8px;
+  }
+  .library { display:grid; align-content:start; gap:8px; border:1px solid var(--line); border-radius:12px; padding:12px; overflow-wrap:anywhere; background:var(--wash); }
+  .library a { color:inherit; text-decoration:none; }
+  .library a:hover strong { text-decoration:underline; }
+  .library button { justify-self:start; font-size:.82rem; }
+  .sources { display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:26px; padding:14px 0; border-top:1px solid var(--line); color:var(--muted); font-size:.82rem; }
+  #reset-reading { margin-left:auto; font-size:inherit; padding:4px 8px; }
+  .sources a { color:inherit; text-underline-offset:3px; }
+  .goal-history { display:grid; gap:7px; margin-top:12px; }
+  .goal-history:empty { display:none; }
+  .goal-history-card {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto auto;
+    align-items:center;
+    gap:8px 14px;
+    padding:10px 12px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:var(--wash);
+  }
+  button.goal-history-card { width:100%; text-align:left; }
+  .goal-history-card strong { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .goal-history-card small { grid-column:3; color:var(--accent); white-space:nowrap; }
+  .goal-history-card p { color:var(--muted); font-size:.84rem; white-space:nowrap; }
+  @media (max-width:500px) {
+    .goal-history-card { gap:6px; padding-inline:8px; font-size:.85rem; }
+    .goal-history-card p { font-size:.75rem; }
+    .goal-history-target { display:none; }
+  }
+  .book-collection { margin-top:18px; }
+  .collection-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .book-tiles { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,128px),1fr)); gap:14px; margin-top:14px; }
+  .book-tiles:empty { display:none; }
+  .book-tile { display:grid; align-content:start; gap:8px; min-width:0; padding:9px; border:1px solid var(--line); border-radius:11px; }
+  .book-tile strong { overflow-wrap:anywhere; line-height:1.4; font-size:.9rem; }
+  .shelf-tiles { background:linear-gradient(transparent calc(100% - 3px),var(--line) 0); padding-bottom:12px; }
+  .book-tile small { color:var(--muted); }
+  .book-tile button { justify-self:start; font-size:.82rem; }
+  .book-tile .cover-choice { display:block; width:100%; padding:0; background:transparent; border:0; border-radius:7px; }
+  .synopsis-preview {
+    position:fixed;
+    z-index:10;
+    width:min(340px,calc(100vw - 28px));
+    max-height:calc(100vh - 28px);
+    padding:16px 18px;
+    background:var(--surface);
+    color:var(--ink);
+    border:1px solid var(--line);
+    border-radius:14px;
+    box-shadow:0 10px 32px #202e2829;
+    pointer-events:none;
+  }
+  .synopsis-preview[hidden] { display:none; }
+  .synopsis-preview.is-pinned { pointer-events:auto; overflow:auto; }
+  .synopsis-header { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+  .synopsis-header h3 { margin:0; font-size:1rem; line-height:1.4; word-break:keep-all; overflow-wrap:anywhere; }
+  #synopsis-close { flex:none; width:28px; height:28px; padding:0; }
+  #synopsis-copy { margin:8px 0 0; color:var(--muted); font-size:.88rem; line-height:1.65; word-break:keep-all; overflow-wrap:anywhere; }
+  .tile-actions { display:flex; flex-wrap:wrap; gap:5px; }
+  .tile-actions button { padding:5px 7px; }
+  .book-tile .edition-cover { aspect-ratio:3/4; }
+  .library:hover { border-color:var(--accent); background:var(--paper); }
+  .library p { color:var(--muted); margin-top:5px; font-size:.85rem; }
+  dialog { width:min(420px,calc(100vw - 28px)); border:1px solid var(--line); border-radius:20px; padding:20px; color:var(--ink); box-shadow:0 18px 60px #192c2230; }
+  dialog::backdrop { background:#15221e70; }
+  .record-header { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
+  #edit-date { margin-top:4px; color:var(--muted); font-size:.85rem; }
+  #close-editor { padding:0; width:34px; height:34px; font-size:1.3rem; line-height:1; }
+  #record-form { display:grid; gap:8px; margin-top:18px; }
+  #record-form label { font-weight:500; font-size:.9rem; }
+  .record-input { display:flex; align-items:center; gap:8px; background:var(--paper); border:1px solid var(--line); border-radius:10px; padding-right:12px; }
+  .record-input:focus-within { outline:2px solid var(--accent); outline-offset:1px; }
+  #amount { flex:1; width:0; border:0; background:transparent; color:var(--ink); font-size:1.15rem; font-weight:500; padding:12px; outline:none; appearance:textfield; }
+  #amount::-webkit-inner-spin-button, #amount::-webkit-outer-spin-button { appearance:none; }
+  #edit-total { white-space:nowrap; color:var(--muted); font-size:.86rem; }
+  #edit-plan, #record-error { margin:0; line-height:1.45; word-break:keep-all; overflow-wrap:anywhere; }
+  .field-note {
+    margin:0;
+    padding:7px 10px;
+    border-left:2px solid var(--accent);
+    border-radius:4px;
+    background:var(--wash);
+    color:var(--ink);
+    font-size:.86rem;
+    line-height:1.5;
+    word-break:keep-all;
+  }
+  .field-note:empty { display:none; }
+  #goal-error { margin:0 10px 7px; }
+  #goal-form:has([aria-invalid="true"]),.record-input:has([aria-invalid="true"]) {
+    border-color:var(--accent);
+  }
+  .record-actions { display:flex; align-items:center; justify-content:space-between; gap:8px; padding-top:6px; }
+  .record-actions .primary { margin-left:auto; min-height:40px; }
+  .hint { color:var(--muted); font-size:.84rem; margin-top:10px; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  @media (max-width:690px) {
+    main { width:calc(100% - 28px); margin-bottom:28px; }
+    .topbar { display:grid; grid-template-columns:minmax(0,1fr); padding:16px 0 14px; gap:11px; }
+    .header-brand { min-height:40px; }
+    .topbar nav {
+      display:grid;
+      grid-template-columns:repeat(5,minmax(0,1fr));
+      gap:1px;
+      padding:3px;
+      border:1px solid var(--line);
+      border-radius:11px;
+      background:var(--surface);
+    }
+    .topbar a {
+      display:grid;
+      place-items:center;
+      min-height:38px;
+      padding:5px 2px;
+      text-align:center;
+      white-space:nowrap;
+      font-size:clamp(.73rem,3.2vw,.85rem);
+    }
+    .dashboard { grid-template-columns:minmax(0,1fr); gap:12px; }
+    .panel { border-radius:17px; padding:15px; }
+    #book { min-height:0; column-gap:13px; }
+    #book.is-empty .book-actions { display:none; }
+    #cover,#placeholder { width:88px; height:122px; }
+    #title { font-size:clamp(1.27rem,5vw,1.65rem); }
+    #goals { min-height:0; }
+    .goal-metrics > div { padding:8px; }
+    #goal { min-height:132px; font-size:16px; }
+    #book-progress { padding-top:4px; }
+    #choices,.book-tiles {
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:9px;
+    }
+    .edition,.book-tile { padding:8px; }
+    .calendar-heading { gap:6px; margin-bottom:10px; }
+    .monthbar { gap:5px; }
+    #month { min-width:83px; font-size:.86rem; }
+    .monthbar button { width:32px; height:34px; }
+    .grid { gap:3px; }
+    .weekday { font-size:.74rem; padding-block:6px; }
+    .day { min-height:58px; padding:4px; gap:4px; border-radius:7px; }
+    .day-heading { min-height:18px; gap:1px; }
+    .day-number { font-size:.76rem; }
+    .reading-mark { width:12px; height:12px; }
+    .day small { font-size:.66rem; line-height:1.28; }
+    .calendar-legend { gap:3px 9px; font-size:.72rem; }
+    .book-collection { margin-top:12px; }
+    .sources { margin-top:18px; }
+    #reset-reading { margin-left:0; }
+  }
+  @media (min-width:530px) and (max-width:690px) {
+    #choices,.book-tiles { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .day { min-height:68px; padding:6px; }
+    .day small { font-size:.7rem; }
+  }
+  @media (max-width:360px) {
+    main { width:calc(100% - 20px); }
+    .panel { padding:12px; }
+    #cover,#placeholder { width:76px; height:106px; }
+    .day { padding:3px; }
+  }
+
+  /* Raised writing surfaces, a perspective desk edge, and standing books. */
+  :root {
+    --accent:#365b50;
+    --paper:#eee5d7;
+    --ink:#292820;
+    --muted:#5d5a4d;
+    --line:#d9c8af;
+    --surface:#fffaf1;
+    --wash:#f3eadb;
+    --wood:#845c43;
+    --wood-light:#b08b66;
+    --wood-dark:#65452f;
+    --surface-shadow:0 2px 0 #dbc6a9, 0 8px 18px #49301e20;
+  }
+  body.study-room {
+    background:
+      radial-gradient(ellipse at 30% 0%,#fffaf4b8,transparent 600px),
+      repeating-linear-gradient(90deg,#3d201705 0 1px,transparent 1px 120px),
+      linear-gradient(168deg,color-mix(in srgb,var(--paper) 24%,#f4ebe0),#e1cfb7);
+  }
+  main { margin-bottom:30px; padding-bottom:12px; }
+  .topbar {
+    margin-bottom:10px; padding-top:17px; padding-bottom:12px;
+    border-bottom:1px solid #ad947a75;
+  }
+  .topbar nav { gap:1px; border-radius:8px; background:#fff8eacc; border:1px solid #cebba0; padding:3px; }
+  .topbar a { color:#4b473a; }
+  .topbar a:hover,.topbar a:focus-visible { background:#e9d9c3; }
+  .header-shelf { border-bottom:3px solid var(--wood-dark); border-radius:0 0 3px 3px; padding-bottom:1px; box-shadow:0 2px 2px #38271730; }
+  .panel { border-color:var(--line); background:var(--surface); border-radius:11px; box-shadow:var(--surface-shadow); }
+  .reading-desk {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1.64fr);
+    align-items:stretch;
+    gap:16px;
+    position:relative;
+    isolation:isolate;
+    padding:20px 20px 24px;
+    margin-bottom:10px;
+    border:1px solid #916c4e;
+    border-radius:12px 12px 7px 7px;
+    background:
+      repeating-linear-gradient(0deg,#753e2716 0 1px,#cba67813 2px 4px,transparent 4px 8px),
+      linear-gradient(164deg,#c19a73,var(--wood-light) 51%,#98714d);
+    box-shadow:0 12px 20px #412a1d38,inset 0 1px 0 #f1cca0;
+  }
+  .reading-desk::after {
+    content:"";
+    position:absolute;
+    inset:auto 0 -13px;
+    height:17px;
+    z-index:-1;
+    border:1px solid #714e36;
+    border-radius:0 0 7px 7px;
+    background:linear-gradient(#956746,var(--wood-dark));
+    transform:perspective(210px) rotateX(-19deg);
+    transform-origin:top;
+  }
+  #book,#goals { min-height:235px; padding:19px; }
+  #book { background:linear-gradient(149deg,#fdf6e8,#f3e5ce); grid-template-columns:auto minmax(0,1fr); column-gap:16px; }
+  #book.is-empty { grid-template-columns:auto minmax(0,1fr); }
+  #book.is-empty #placeholder { display:block; }
+  #book.is-empty .book-actions { display:none; }
+  .book-object {
+    --book-width:94px;
+    --book-height:130px;
+    width:var(--book-width);
+    height:var(--book-height);
+    align-self:center;
+    position:relative;
+    border-radius:4px 8px 8px 3px;
+    background:#836f55;
+    box-shadow:6px 8px 12px #2e241b40;
+    transform:perspective(530px) rotateY(-17deg) rotateZ(-4deg);
+    transform-style:preserve-3d;
+  }
+  .book-object::before {
+    content:"";
+    position:absolute;
+    right:0;
+    inset-block:3px 5px;
+    width:10px;
+    border-radius:0 2px 2px 0;
+    background:repeating-linear-gradient(90deg,#e8d5b6 0 1px,#fff5dc 1px 3px);
+    transform:rotateY(90deg);
+    transform-origin:right center;
+  }
+  #cover,#placeholder { width:100%; height:100%; border-radius:inherit; }
+  #cover { object-fit:cover; background:#e6d7bd; }
+  #cover[hidden],#placeholder[hidden],#book.is-empty #cover { display:none; }
+  #placeholder {
+    position:relative;
+    background:linear-gradient(140deg,#557467 0%,#315044 54%,#273f36 100%);
+    border-left:6px solid #21372e;
+    box-shadow:inset 0 0 0 1px #496b5e;
+  }
+  #placeholder::before {
+    content:"";
+    position:absolute;
+    inset:11px 10px;
+    border:1px solid #d6bc8880;
+    border-radius:2px 5px 5px 2px;
+  }
+  #placeholder::after {
+    content:"";
+    position:absolute;
+    right:16px;
+    top:0;
+    width:13px;
+    height:35px;
+    background:#b77656;
+    clip-path:polygon(0 0,100% 0,100% 100%,50% 83%,0 100%);
+  }
+  #title { font-size:clamp(1.25rem,2.35vw,1.9rem); }
+  #book-progress { padding-top:4px; }
+  #progress-bar { background:#decbb1; }
+  #progress-bar::-webkit-progress-bar { background:#decbb1; }
+  #goals {
+    background:repeating-linear-gradient(0deg,transparent 0 27px,#ae9c7c10 28px 29px),#fffaf1;
+    box-shadow:0 2px 0 #dfc9a8,0 4px 0 #e9d7b8,0 8px 14px #452b2640;
+  }
+  #goal-form { background:#fffdf6; box-shadow:inset 0 1px 3px #85684417; }
+  #goal { min-height:105px; }
+  #goal-plan { border-color:#d3bb9a; }
+  .goal-metrics > div { background:#ede2cf; border:1px solid #e2cfb2; }
+  button,select { border-radius:7px; background:#fffaf0; }
+  .primary { background:var(--accent); color:#fff; box-shadow:0 2px 0 color-mix(in srgb,var(--accent) 72%,black); }
+  .primary:active { transform:translateY(1px); box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 72%,black); }
+  .calendar-row { gap:15px; }
+  #calendar-panel { border-top:5px solid var(--wood); }
+  #goal-history-panel { border-top:5px solid var(--wood); }
+  .day { background:#faf1e3; border-color:#e4d6bf; }
+  .day.logged { background:color-mix(in srgb,var(--paper) 34%,#e7d7b8); }
+  .day.today { background:#fff9ec; }
+  .goal-history-card { background:#f2e6d1; }
+  #results,#library-panel { border-top:5px solid var(--wood); }
+  .library { background:#f3e8d4; }
+  .cabinet {
+    overflow:clip;
+    border:8px solid #886045;
+    border-bottom-width:12px;
+    background:linear-gradient(#fffaee 0 70%,#eee1c9);
+    box-shadow:inset 0 3px 10px #442a1940,0 5px 0 var(--wood-dark),0 12px 18px #4e341d28;
+    border-radius:8px;
+    margin-top:22px;
+    padding:18px 20px 14px;
+  }
+  .cabinet .collection-heading { padding-bottom:9px; border-bottom:1px solid #d9c5a6; }
+  .cabinet .book-tiles { gap:12px; margin-top:14px; padding-bottom:7px; }
+  .shelf-tiles { background:none; }
+  .cabinet .book-tile {
+    background:linear-gradient(180deg,#f2e4cb,#fff9eb 55%);
+    border-color:#d7bea0;
+    box-shadow:0 3px 0 #c9a984;
+    border-radius:7px;
+    gap:6px;
+  }
+  .cabinet .edition-cover { box-shadow:2px 3px 4px #4e34282e; border-left:2px solid #694d3b45; background:#eaddc5; }
+  #editor,.synopsis-preview { background:#fffaf1; border-color:#ba9b79; box-shadow:0 5px 0 #a17b57,0 16px 32px #281b1750; }
+  .sources { border-color:#bdab91; }
+  @media (max-width:690px) {
+    .topbar { margin-bottom:12px; }
+    .reading-desk { grid-template-columns:minmax(0,1fr); padding:10px 10px 13px; gap:10px; margin-bottom:9px; }
+    .reading-desk::after { bottom:-9px; height:12px; }
+    #book,#goals { min-height:0; padding:13px; }
+    .book-object { --book-width:67px; --book-height:92px; }
+    #goal { min-height:101px; }
+    .calendar-row { gap:12px; }
+    .cabinet { border-width:5px; border-bottom-width:8px; padding:12px; margin-top:15px; }
+  }
+  body.study-room { background:#28231e; color:#eee3d4; }
+  .study-room main { max-width:1280px; padding:0 clamp(8px,2vw,24px) 20px; }
+  .room-header { display:flex; align-items:center; gap:16px; padding:16px 0 12px; }
+  .room-header .brand { margin:0; color:#fff4e4; }
+  .room-header .brand-colon { color:#eba187; }
+  .room-header #header-shelf { display:none; }
+  .room-scene { position:relative; isolation:isolate; container-type:inline-size; }
+  .room-scene > img { width:100%; height:auto; display:block; border-radius:14px; }
+  .room-spot {
+    position:absolute; left:var(--x); top:var(--y); transform:translate(-50%,-50%);
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    min-block-size:40px; padding:6px clamp(8px,1.1vw,14px);
+    border:1px solid #a78e71; border-radius:8px;
+    background:#faf3e5; color:#3c2e23;
+    font-size:clamp(.72rem,1.12vw,.94rem); line-height:1.25; white-space:nowrap;
+    box-shadow:0 2px 4px #25190e45;
+    transition:background-color .16s, border-color .16s, box-shadow .16s;
+  }
+  .room-spot:hover { background:#fffaf0; border-color:#71503b; box-shadow:0 3px 8px #25190e60; }
+  .room-spot:active { box-shadow:inset 0 1px 3px #65462935; }
+  .room-spot.book-spot {
+    --x:50%; --y:64%; min-block-size:48px; padding:8px clamp(16px,2.2vw,28px);
+    gap:10px; isolation:isolate; border:1px solid #e9bc71; border-radius:3px;
+    background:linear-gradient(165deg,#613421e8,#381c17ed);
+    color:#ffdda0; font-size:clamp(.8rem,1.35vw,1.1rem); letter-spacing:.045em;
+    text-shadow:0 1px 2px #201009;
+    box-shadow:inset 0 0 0 3px #613c29,inset 0 0 0 4px #d39f5a78,0 3px 7px #200d0b75;
+  }
+  .room-spot.book-spot::before {
+    content:""; flex:none; width:12px; height:9px; border:1px solid currentColor;
+    border-radius:2px 2px 1px 1px;
+    background:linear-gradient(90deg,transparent 46%,currentColor 46% 54%,transparent 54%);
+  }
+  .room-spot.book-spot::after {
+    content:""; flex:none; width:5px; height:5px; border:solid currentColor;
+    border-width:1px 1px 0 0; transform:rotate(45deg);
+    transition:transform .16s ease;
+  }
+  .room-spot.book-spot:hover {
+    background:linear-gradient(165deg,#77452b,#4b261c);
+    border-color:#ffe1a3; box-shadow:inset 0 0 0 3px #73462f,inset 0 0 0 4px #dfa960a0,0 4px 10px #200d0b91;
+  }
+  .room-spot.book-spot:hover::after { transform:translateX(2px) rotate(45deg); }
+  @media (max-width:480px) {
+    .room-spot.book-spot { min-block-size:44px; gap:5px; padding-inline:9px; }
+    .room-spot.book-spot::before { width:9px; height:7px; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .room-spot.book-spot,.room-spot.book-spot::after { transition:none; }
+  }
+  .room-spot[data-room="paused"] { gap:5px; }
+  #paused-count:not(:empty) {
+    padding:1px 5px; border-radius:5px; background:#eadcc5; font-size:.72rem;
+  }
+  @media (min-width:701px) {
+    .room-spot:is([data-room="libraries"],[data-room="finished"]) {
+      width:10%; white-space:normal; word-break:keep-all; padding-inline:3px;
+    }
+  }
+  .room-tray,.open-book { margin:16px 0; color:var(--ink); }
+  .room-tray[hidden],.open-book[hidden] { display:none; }
+  .room-tray { position:absolute; z-index:2; top:5%; left:8%; right:8%; margin:0;
+    max-height:76svh; overflow:auto; overscroll-behavior:contain; padding:8px; background:#f6ead7; border-radius:12px; }
+  .room-tray-header { display:flex; justify-content:flex-end; margin-bottom:7px; }
+  .open-book {
+    position:absolute; z-index:2; top:11.2%; left:10.2%; right:10.5%;
+    height:77.6%; box-sizing:border-box; margin:0;
+    padding:0; background:#fffaf0; border:5px solid #663d30; overflow:hidden;
+    border-radius:8px; box-shadow:0 2px 7px #21170e45;
+  }
+  .open-book::before {
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:url("/assets/study/book-opened-page.webp") center / 100% 100% no-repeat;
+  }
+  .open-book > * { position:relative; }
+  .book-spread { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  .open-book :is(#book,#goals,#calendar-panel,#results) {
+    background:transparent; border:0; border-radius:0; box-shadow:none; min-width:0; margin:0;
+  }
+  .open-book #goals { background:linear-gradient(90deg,transparent 94%,#a5875633); border-right:1px solid #ae9775; }
+  .open-book #calendar-panel { background:linear-gradient(90deg,#a5875633,transparent 6%); }
+  .open-book #goal-form { border:1px solid #bda786; }
+  .open-book .day { border:1px solid #cbb797; }
+  .open-book .day.today { border-color:#315345; }
+  .room-motion {
+    position:absolute; z-index:1; inset:0 0 auto; width:100%; aspect-ratio:5/3;
+    border-radius:14px; object-fit:cover; pointer-events:none;
+  }
+  .room-scene .room-motion[hidden] { display:none; }
+  .room-scene[data-camera] > .room-spot { visibility:hidden; }
+  .room-scene > #opened-room-view { display:none; }
+  .room-scene[data-camera="opened"] > #opened-room-view { display:block; }
+  #opened-room-view { overflow:hidden; }
+  #opened-room-view img { display:block; width:100%; height:100%; }
+  .room-scene:is([data-camera="opened"],[data-camera="shelf-opened"]) > .room-overview { visibility:hidden; }
+  .room-scene > #shelf-room-view { display:none; }
+  .room-scene[data-camera="shelf-opened"] > #shelf-room-view { display:block; }
+  #room-shelf { padding:0; border:1px solid #ad8a68; box-shadow:0 8px 22px #28180f45; }
+  #room-shelf .room-tray-header { position:absolute; top:10px; right:10px; z-index:1; }
+  #room-shelf .cabinet { border:0; box-shadow:none; border-radius:inherit; }
+  #room-shelf .collection-heading { padding-right:54px; min-height:32px; }
+  @media (min-width:701px) {
+    .room-scene > #room-shelf {
+      left:33%; right:5%; top:8%; height:min(84%, 78dvh);
+    }
+  }
+  @media (max-width:700px) {
+    .room-scene[data-camera="shelf-opened"] > #room-shelf {
+      left:2%; right:2%; top:calc((100vw - 16px) * .4); height:min(340px, 52dvh);
+    }
+  }
+  .room-scene[data-camera="opened"] { grid-auto-rows:min-content; }
+  .room-scene .open-book { overflow:auto; overscroll-behavior:contain; }
+  body:has(.room-scene:is([data-camera="opening"],[data-camera="shelf-opening"])) { overflow:hidden; }
+  @media (prefers-reduced-motion:no-preference) {
+    .room-scene[data-camera="opened"] .open-book:not([hidden]) > * { animation:show-opened-pages .22s ease-out; }
+    .room-scene[data-camera="shelf-opened"] #room-shelf:not([hidden]) { animation:show-opened-pages .24s ease-out; }
+    @keyframes show-opened-pages { from { opacity:0; } to { opacity:1; } }
+  }
+  .open-book #book { margin-bottom:6px; }
+  body:has(.open-book:not([hidden]), .room-tray:not([hidden])) { overflow:hidden; }
+  .book-toolbar { display:flex; flex-wrap:wrap; gap:5px; padding:9px 14px 7px; border-bottom:1px solid #cbb797; }
+  .book-toolbar button { padding:5px 8px; min-height:35px; }
+  .book-toolbar [data-close-room] { margin-left:auto; }
+  .book-toolbar [aria-pressed="true"] { background:#24473b; color:#fff8e9; }
+  .open-book[data-page="book"] :is(.book-spread,#results),
+  .open-book[data-page="editions"] :is(.book-spread,#book),
+  .open-book:is([data-page="goals"],[data-page="calendar"]) :is(#book,#results) { display:none; }
+  .open-book .book-spread > .panel { padding:14px; border-radius:0; }
+  .open-book #goal { min-height:64px; resize:none; }
+  .open-book .day { min-height:38px; padding:3px; gap:1px; }
+  .open-book .day small { font-size:.65rem; }
+  .open-book .calendar-legend { margin-top:5px; }
+  .open-book #calendar-note { margin-top:5px; }
+  .open-book #choices { grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+  .open-book #choices .edition { min-width:0; padding:6px; }
+  .open-book #choices > [hidden] { display:none; }
+  .open-book #choices .edition-cover { height:clamp(78px, 15vh, 126px); }
+  .open-book #choices .edition-meta { overflow-wrap:anywhere; }
+  @media (min-width:851px) and (min-height:680px) {
+    .open-book #results { padding:12px 16px; }
+    .open-book #choices { margin-top:8px; }
+    .open-book #choices .edition-cover { height:clamp(70px, 12vh, 100px); }
+    .open-book #choices .edition-meta strong {
+      display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden;
+    }
+  }
+  @media (max-width:600px) {
+    .open-book #results { padding:8px; }
+    .open-book #choices { grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:6px; }
+    .open-book #choices .edition-cover { height:clamp(59px, 13vh, 96px); }
+  }
+  #edition-pages { display:flex; align-items:center; justify-content:center; gap:8px; margin-top:8px; }
+  #edition-pages[hidden] { display:none; }
+  .room-tray .cabinet { margin-top:0; }
+  #room-paused { background:#f6ebd6; border:1px solid #b79873; padding:0; box-shadow:0 8px 24px #39241550; }
+  #room-paused .room-tray-header { position:absolute; top:12px; right:12px; }
+  #paused-panel { background:transparent; border:0; box-shadow:none; padding:16px; }
+  #paused-panel h2 { padding-right:56px; min-height:35px; margin-bottom:10px; }
+  #paused-goals { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,145px),1fr)); gap:14px; }
+  #paused-goals > button {
+    position:relative; display:grid; grid-template-rows:1fr auto; gap:12px; min-height:124px;
+    padding:16px 12px 14px; text-align:left; white-space:normal; overflow-wrap:anywhere;
+    border-radius:1px; border:1px solid #d8ba68; color:#382811;
+    background:linear-gradient(#eaca75 0 12px,#f9df91 13px,#fae7ac);
+    box-shadow:2px 5px 6px #53361538;
+  }
+  #paused-goals > button::after {
+    content:""; position:absolute; right:0; bottom:0; width:13px; height:13px;
+    background:linear-gradient(135deg,#eac771 49%,#fcf0c6 51%); pointer-events:none;
+  }
+  #paused-goals > button:hover { background:linear-gradient(#eccc75 0 12px,#ffe9a8 13px,#ffedb7); }
+  #paused-goals > button:nth-child(2n) {
+    background:linear-gradient(#d8bc83 0 12px,#f5deb0 13px,#fae8c7);
+  }
+  #paused-goals small { color:#594720; }
+  @media (min-width:701px) {
+    #room-paused { left:8%; right:auto; width:min(680px,84%); top:27%; }
+    #room-paused:has(#paused-goals > :only-child) { width:260px; }
+    #paused-goals > button { max-width:216px; }
+  }
+  @media (max-width:700px) {
+    #paused-goals { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+  }
+  .study-room .sources,.study-room .sources a { color:#e9d8bd; }
+  @media (max-width:700px) {
+    .room-tray { top:0; left:0; right:0; }
+    .book-spread { grid-template-columns:minmax(0,1fr); }
+    .book-spread > .panel { padding:12px 8px; }
+    .room-spot { position:static; transform:none; padding:5px; white-space:normal; }
+    .room-scene { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; }
+    .room-scene > img { grid-column:1/-1; }
+    .room-spot.book-spot { position:absolute; transform:translate(-50%,-50%); left:50%; top:calc((100vw - 16px) * .384); }
+  }
+  @media (max-width:950px), (max-height:680px) {
+    .room-scene { --book-view-height:min(530px, calc(100svh - 60px)); }
+    .room-scene > #opened-room-view {
+      height:var(--book-view-height); aspect-ratio:auto;
+    }
+    #opened-room-view img { position:absolute; left:-118%; width:240%; }
+    .open-book { top:calc(var(--book-view-height) * .112); left:2%; right:2%;
+      height:calc(var(--book-view-height) * .776); border-width:4px; }
+    .open-book::before { background-size:200% 100%; background-position:right; }
+    .book-toolbar { gap:3px; padding:6px; }
+    .book-toolbar button { padding:3px 5px; min-height:30px; font-size:.74rem; }
+    .open-book .book-spread > .panel { padding:7px; background:transparent; border-right:0; }
+    .book-spread { grid-template-columns:minmax(0,1fr); }
+    .open-book[data-page="goals"] #calendar-panel,
+    .open-book[data-page="calendar"] #goals { display:none; }
+  }
+  .study-room :is(.open-book,.room-tray,#editor) button:not(:where(.day,.edition,.cover-choice,#paused-goals > button)) {
+    border-color:#bda889; background:#fff9ef; color:#413126; box-shadow:none;
+  }
+  .study-room :is(.open-book,.room-tray,#editor) button:not(:where(.day,.edition,.cover-choice,#paused-goals > button)):hover:not(:disabled) {
+    border-color:#775a42;
+  }
+  .study-room :is(.open-book,.room-tray,#editor) :is(button.primary,button[aria-pressed="true"],#recommend) {
+    background:#294039; color:#fff9ed; border-color:#294039;
+  }
+  .study-room :is(.open-book,.room-tray,#editor) :is(button.primary,button[aria-pressed="true"],#recommend):hover:not(:disabled) {
+    background:#39544b; border-color:#39544b;
+  }
+  .study-room [data-close-room] { font-size:.83rem; }
+  .study-room button:focus-visible { outline:2px solid #8d5e2e; outline-offset:2px; }
+  .study-room .room-spot:focus-visible { outline:3px solid #fff2cb; outline-offset:3px; }
+  .secret-spot {
+    position:absolute; z-index:1; left:var(--secret-x); top:var(--secret-y); transform:translate(-50%,-50%);
+    width:44px; height:44px; padding:0; border:0; background:transparent; border-radius:5px;
+  }
+  .room-scene[data-camera] > .secret-spot { visibility:hidden; }
+  @media (max-width:700px) {
+    .secret-spot { top:calc((100vw - 16px) * var(--secret-mobile-y)); }
+  }
+  #bookmark-letter {
+    width:min(360px,calc(100vw - 32px)); box-sizing:border-box;
+    color:#3d2a1f; background:#fff5de; border:1px solid #b58b58;
+    border-radius:4px; box-shadow:inset 0 0 0 5px #fff5de,inset 0 0 0 6px #d5ba8e,0 12px 26px #27130766;
+    padding:22px; text-align:center;
+  }
+  #bookmark-letter::backdrop { background:#2117128c; }
+  #bookmark-letter h2 { margin:0 0 12px; font-size:1.16rem; }
+  #bookmark-letter p { margin:0 0 12px; line-height:1.6; overflow-wrap:anywhere; }
+  #bookmark-letter button { margin-top:3px; }
+  #reading-prompt {
+    position:fixed; inset:0; margin:auto; height:fit-content;
+    transform:translateY(calc(-1 * min(10dvh, 76px))); box-sizing:border-box;
+    color:#263c34; background:#f4f1e5; border:1px solid #899d89;
+    border-radius:7px; padding:22px; text-align:center;
+  }
+  #reading-prompt h2 { margin:0; font-size:.92rem; color:#4a6758; }
+  #reading-prompt p { margin:16px 0; font-size:1.12rem; line-height:1.6; }
+  #reading-prompt form { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; }
+  .room-scene > .headphone-spot {
+    position:absolute; left:82%; top:71.25%; transform:translate(-50%,-50%);
+    width:clamp(44px,24%,300px); height:clamp(44px,19%,140px);
+    min-height:44px; padding:0; background:transparent; border:0; box-shadow:none;
+  }
+  .room-scene > .headphone-spot:hover { background:transparent; box-shadow:none; }
+  #room-playlist { padding:0; border:1px solid #a68869; box-shadow:0 10px 24px #24160f55; }
+  #room-playlist .room-tray-header { position:absolute; z-index:1; top:12px; right:12px; }
+  #playlist-panel { border:0; background:#fff8e9; padding:18px; }
+  #playlist-panel h2 { margin:0 52px 8px 0; }
+  #playlist-context { color:#625243; margin:0 0 10px; overflow-wrap:anywhere; }
+  #playlist-tracks { list-style:none; margin:0; padding:0; }
+  #playlist-tracks li { border-top:1px solid #ded0b8; }
+  #playlist-tracks a { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:3px 10px;
+    padding:10px 4px; align-items:center; color:#294039; text-decoration:none; }
+  #playlist-tracks a:hover strong { text-decoration:underline; }
+  #playlist-tracks small { color:#625243; }
+  #playlist-tracks .playlist-listen { grid-column:2; grid-row:1 / 3; font-size:.75rem; }
+  #playlist-player-area { margin:10px 0 14px; }
+  #playlist-player-area p { margin:4px 0; color:#625243; }
+  #playlist-player { width:100%; height:auto; aspect-ratio:16 / 9; border:0; border-radius:6px; }
+  #playlist-player:not([hidden]) { display:block; }
+  #playlist-search-fallback { display:inline-block; margin-top:4px; color:#294039; }
+  @media (min-width:701px) {
+    #room-playlist { left:auto; right:5%; top:14%; width:min(420px,44%); }
+  }
+  @media (max-width:700px) {
+    .room-scene > .headphone-spot { top:42.75cqw; }
+  }
+  #plan-manager { width:min(690px,calc(100vw - 24px)); box-sizing:border-box; max-height:85dvh; background:#fff9ec; }
+  #plan-manager header { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+  #plan-manager form:not([hidden]), #server-plan-list { display:grid; gap:8px; margin-top:12px; }
+  #server-plan-form[hidden] { display:none; }
+  .plan-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .plan-fields label { display:grid; gap:4px; min-width:0; }
+  .plan-fields label:first-child { grid-column:1/-1; }
+  .plan-fields input { min-width:0; box-sizing:border-box; width:100%; }
+  .saved-plan-row { display:grid; gap:5px; padding:10px; border:1px solid #cbb797; border-radius:7px; }
+  .saved-plan-row button + button { margin-left:5px; }
+  #reading-trace { margin-top:8px; color:var(--muted); font-size:.83rem; }
+  #reading-trace summary { cursor:pointer; }
+  #reading-trace ol { padding-left:22px; }
+  #reading-trace li { margin:4px 0; }
+  #reading-trace .trace-replan { color:#7d3f22; font-weight:bold; }
+</style>
+</head>
+<body class="study-room">
+<main>
+  <header class="room-header">
+    <h1 class="brand"><span class="brand-name">BOOK<span class="brand-colon">:</span><span class="brand-plan">plan</span></span></h1>
+  </header>
+  <div class="room-scene">
+    <img class="room-overview" src="/assets/study/reading-room.webp?v=wired-headphones" width="1200" height="720" alt="">
+    <video id="room-motion" class="room-motion" src="/assets/study/book-opening.mp4?v=wired-headphones" preload="auto" muted playsinline aria-hidden="true" hidden></video>
+    <video id="shelf-motion" class="room-motion" src="/assets/study/shelf-opening.mp4?v=wired-headphones" preload="auto" muted playsinline aria-hidden="true" hidden></video>
+    <img id="shelf-room-view" class="room-motion" src="/assets/study/shelf-opened.webp" width="1200" height="720" alt="">
+    <div id="opened-room-view" class="room-motion"><img src="/assets/study/book-opened.webp" width="1200" height="720" alt=""></div>
+    <button class="room-spot book-spot" type="button" data-room="book" aria-controls="room-book" aria-expanded="false">책 펼치기</button>
+    <button class="room-spot headphone-spot" type="button" data-room="playlist" aria-label="이 책의 플레이리스트" aria-controls="room-playlist" aria-expanded="false"></button>
+    <button id="secret-bookmark" class="secret-spot" style="--secret-x:60.7%;--secret-y:81.8%;--secret-mobile-y:.4908" type="button" aria-label="책갈피" aria-haspopup="dialog" aria-controls="bookmark-letter"></button>
+    <button id="secret-prompt-book" class="secret-spot" style="--secret-x:84.7%;--secret-y:43%;--secret-mobile-y:.258" type="button" aria-label="책 더미 맨 위 책" aria-haspopup="dialog" aria-controls="reading-prompt"></button>
+    <button class="room-spot" type="button" data-room="shelf" aria-controls="room-shelf" aria-expanded="false" style="--x:15.8%;--y:8.9%">완독 책장</button>
+    <button class="room-spot" type="button" data-room="libraries" aria-controls="room-libraries" aria-expanded="false" style="--x:67.55%;--y:28.13%">내 주변 도서관</button>
+    <button class="room-spot" type="button" data-room="finished" aria-controls="room-finished" aria-expanded="false" style="--x:79.46%;--y:28.13%">완독 목표</button>
+    <button class="room-spot" type="button" data-room="recommend" aria-controls="room-recommend" aria-expanded="false" style="--x:46.59%;--y:16.18%">책 추천받기</button>
+    <button class="room-spot" type="button" data-room="paused" aria-controls="room-paused" aria-expanded="false" style="--x:15.3%;--y:76.84%">포스트잇 <span id="paused-count"></span></button>
+  <div class="open-book" id="room-book" data-page="goals" hidden>
+    <div class="book-toolbar" aria-label="책 페이지">
+      <button type="button" data-book-page="goals" aria-pressed="true">독서 목표</button>
+      <button type="button" data-book-page="calendar" aria-pressed="false">달력</button>
+      <button type="button" data-book-page="book" aria-pressed="false">현재 책</button>
+      <button type="button" data-book-page="editions" aria-pressed="false" hidden>판본</button>
+      <button type="button" data-close-room>책 덮기</button>
+    </div>
+    <section class="panel" id="book" aria-label="선택한 책">
+      <div class="book-object">
+        <img id="cover" alt="선택한 책 표지" hidden>
+        <div id="placeholder" aria-hidden="true"></div>
+      </div>
+      <div class="book-info">
+        <h2 id="title">읽을 책 고르기</h2>
+        <p id="author"></p>
+        <p id="summary">독서 목표에 책 제목을 입력하세요.</p>
+        <div class="book-actions">
+          <button type="button" id="change-edition" hidden>판본 바꾸기</button>
+          <button type="button" id="nearby-libraries" hidden>내 주변 도서관</button>
+          <button type="button" id="save-server-plan" hidden>계획 저장</button>
+        </div>
+      </div>
+      <div id="book-progress" hidden>
+        <div class="progress-copy">
+          <p id="progress" aria-live="polite"></p>
+          <p id="progress-count"></p>
+        </div>
+        <progress id="progress-bar" value="0" max="1" aria-label="독서 진행률"></progress>
+      </div>
+    </section>
+    <div class="book-spread">
+  <section class="panel" id="goals">
+    <h2>독서 목표</h2>
+    <form id="goal-form" novalidate>
+      <textarea id="goal" aria-label="독서 목표 입력" aria-describedby="goal-error" maxlength="500" rows="2" required placeholder="예) 어린 왕자를 2주 안에 읽고 싶어."></textarea>
+      <p class="field-note" id="goal-error" role="status"></p>
+      <div class="goal-actions">
+        <button id="submit-goal" class="primary" type="submit">계획 세우기</button>
+      </div>
+    </form>
+    <p id="reply" role="status"></p>
+    <details id="plan-rationale" hidden>
+      <summary>계획 근거와 출처</summary>
+      <p id="plan-rationale-text" style="white-space:pre-line"></p>
+    </details>
+    <details id="reading-trace" hidden>
+      <summary>실행 단계와 Tool 이력</summary>
+      <p id="trace-notice" role="status"></p>
+      <ol id="trace-events"></ol>
+    </details>
+    <div id="goal-followup" hidden>
+      <div class="goal-presets" aria-label="추천 독서 목표">
+        <button type="button" data-goal="2주 안에">2주 안에</button>
+        <button type="button" data-goal="1주 안에">1주 안에</button>
+        <button type="button" data-goal="하루 10쪽">하루 10쪽</button>
+        <button type="button" data-goal="하루 20쪽">하루 20쪽</button>
+      </div>
+      <form id="goal-detail-form" novalidate aria-label="직접 목표 입력">
+        <input id="goal-amount" type="number" min="1" step="1" inputmode="numeric" placeholder="숫자" aria-label="목표 숫자" aria-describedby="goal-detail-error" required>
+        <select id="goal-unit" aria-label="목표 단위">
+          <option value="주">주 안에</option><option value="일">일 안에</option>
+          <option value="쪽">하루 쪽수</option><option value="장">하루 장수</option>
+        </select>
+        <button type="submit">적용</button>
+        <p id="goal-detail-error" class="field-note" role="status"></p>
+      </form>
+    </div>
+    <div id="goal-plan" hidden aria-live="polite">
+      <h3>현재 독서 계획</h3>
+      <dl class="goal-metrics">
+        <div><dt id="goal-date-label">완독 목표일</dt><dd id="goal-date"></dd></div>
+        <div><dt>남은 독서일</dt><dd id="goal-days"></dd></div>
+        <div><dt>하루 분량</dt><dd id="goal-pace"></dd></div>
+      </dl>
+    </div>
+  </section>
+    <section class="panel" id="calendar-panel" aria-label="독서 달력">
+      <div class="calendar-heading">
+        <h2>독서 달력</h2>
+        <div class="monthbar">
+          <button id="prev" type="button" aria-label="이전 달">‹</button>
+          <p id="month" aria-live="polite"></p>
+          <button id="next" type="button" aria-label="다음 달">›</button>
+        </div>
+      </div>
+      <div class="grid" id="calendar"></div>
+      <p id="calendar-note">날짜를 눌러 읽은 책과 쪽수를 확인하거나 기록하세요.</p>
+      <div class="calendar-legend" aria-label="독서 기록 기호">
+        <span><b>○</b> 목표만큼</span><span><b>△</b> 목표보다 적게</span>
+        <span><b>♡</b> 목표보다 많이</span><span><b>★</b> 완독</span>
+        <span><b>–</b> 목표 기록 없음</span>
+      </div>
+    </section>
+    </div>
+    <section class="panel" id="results" aria-labelledby="edition-title">
+      <h2 id="edition-title">판본 선택</h2>
+      <div id="choices"></div>
+      <div id="edition-pages" hidden>
+        <button type="button" id="previous-editions" aria-label="이전 판본">‹</button>
+        <span id="edition-page-count" aria-live="polite"></span>
+        <button type="button" id="next-editions" aria-label="다음 판본">›</button>
+      </div>
+    </section>
+  </div>
+  <div class="room-tray" id="room-shelf" hidden>
+    <div class="room-tray-header"><button type="button" data-close-room>닫기</button></div>
+  <section class="panel book-collection cabinet" aria-labelledby="shelf-title">
+    <div class="collection-heading"><h2 id="shelf-title">완독 책장</h2><small id="shelf-count"></small></div>
+    <p class="hint" id="shelf-empty">마지막 페이지를 기록하면 여기에 책이 쌓여요.</p>
+    <div id="shelf-books" class="book-tiles shelf-tiles"></div>
+  </section>
+  </div>
+  <div class="room-tray" id="room-libraries" hidden>
+    <div class="room-tray-header"><button type="button" data-close-room>닫기</button></div>
+<p class="panel" id="library-room-hint">책을 펼쳐 읽을 책을 고르면 주변 소장 도서관을 찾을 수 있어요.</p>
+    <section class="panel" id="library-panel" aria-labelledby="library-title" hidden>
+      <h2 id="library-title">소장 도서관</h2>
+      <p class="hint" id="library-summary" role="status"></p>
+      <button type="button" id="library-use-location" hidden>내 위치로 찾기</button>
+      <div id="libraries"></div>
+    </section>
+  </div>
+  <div class="room-tray" id="room-finished" hidden>
+    <div class="room-tray-header"><button type="button" data-close-room>닫기</button></div>
+    <section class="panel" id="goal-history-panel" aria-labelledby="goal-history-title">
+    <div class="collection-heading"><h2 id="goal-history-title">완독한 독서 목표</h2><small id="goal-history-count"></small></div>
+    <p class="hint" id="goal-history-empty">완독한 독서 목표가 아직 없어요.</p>
+    <div class="goal-history" id="goal-history"></div>
+  </section>
+  </div>
+  <div class="room-tray" id="room-recommend" hidden>
+    <div class="room-tray-header"><button type="button" data-close-room>닫기</button></div>
+  <section class="panel book-collection cabinet" aria-labelledby="recommend-title">
+    <div class="collection-heading"><h2 id="recommend-title">다음에 읽을 책</h2><button type="button" id="recommend">책 추천받기</button></div>
+    <p class="hint" id="recommend-status" role="status"></p>
+    <div id="recommend-books" class="book-tiles"></div>
+  </section>
+  </div>
+  <div class="room-tray" id="room-playlist" hidden>
+    <div class="room-tray-header"><button type="button" data-close-room>닫기</button></div>
+    <section id="playlist-panel" aria-labelledby="playlist-title">
+      <h2 id="playlist-title">이 책의 플레이리스트</h2>
+      <p id="playlist-context" role="status"></p>
+      <div id="playlist-player-area" hidden>
+        <p id="playlist-player-status" role="status"></p>
+        <iframe id="playlist-player" title="YouTube 감상 플레이어" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen hidden></iframe>
+        <a id="playlist-search-fallback" target="_blank" rel="noopener noreferrer">YouTube에서 검색 ↗</a>
+      </div>
+      <ul id="playlist-tracks"></ul>
+    </section>
+  </div>
+  <div class="room-tray" id="room-paused" hidden>
+    <div class="room-tray-header"><button type="button" data-close-room>닫기</button></div>
+    <section class="panel" id="paused-panel" aria-labelledby="paused-title">
+      <h2 id="paused-title">이어서 읽을 책</h2>
+      <p id="paused-empty">다른 목표로 넘어간 책이 여기에 남아요.</p>
+      <div id="paused-goals"></div>
+      <p class="hint" id="goal-history-status" role="status"></p>
+    </section>
+  </div>
+  </div>
+  <footer class="sources" aria-label="데이터 출처">
+    <button type="button" id="open-plan-manager">저장한 계획 관리</button>
+    <span>데이터 출처</span>
+    <a href="https://developers.google.com/books/docs/v1/using">Google Books</a>
+    <a href="https://openlibrary.org/dev/docs/api/books">Open Library</a>
+    <a href="https://www.data4library.kr/apiUtilization">도서관 정보나루</a>
+    <a href="https://ridicorp.com/ridibatang/">글꼴 · 리디바탕</a>
+    <button type="button" id="reset-reading">독서 기록 초기화</button>
+  </footer>
+</main>
+<aside id="synopsis-preview" class="synopsis-preview" aria-labelledby="synopsis-title" hidden>
+  <div class="synopsis-header">
+    <h3 id="synopsis-title"></h3>
+    <button type="button" id="synopsis-close" aria-label="책 소개 닫기" hidden>×</button>
+  </div>
+  <p id="synopsis-copy" role="status"></p>
+</aside>
+<dialog id="plan-manager" aria-labelledby="plan-manager-title">
+  <header><h2 id="plan-manager-title">저장한 독서 계획</h2><button type="button" id="close-plan-manager">닫기</button></header>
+  <p id="plan-manager-status" role="status"></p>
+  <form id="server-plan-form" hidden>
+    <div class="plan-fields">
+      <label>책 제목 <input name="title" required maxlength="500"></label>
+      <label>시작일 <input name="start_date" type="date" required></label>
+      <label>종료일 <input name="end_date" type="date" required></label>
+      <label>총 쪽수 <input name="total_pages" type="number" required min="1" max="99999"></label>
+      <label>하루 분량 <input name="daily_pages" type="number" min="1" max="199998"></label>
+      <label>시작 시각 <input name="start_time" type="time"></label>
+      <label>종료 시각 <input name="end_time" type="time"></label>
+    </div>
+    <div><button type="submit" class="primary">저장</button></div>
+  </form>
+  <div id="server-plan-list"></div>
+</dialog>
+<dialog id="editor" aria-labelledby="record-title">
+  <div class="record-header">
+    <div>
+      <h2 id="record-title">독서 기록</h2>
+      <p id="edit-date"></p>
+    </div>
+    <button id="close-editor" type="button" aria-label="닫기">×</button>
+  </div>
+  <div id="record-history" aria-label="날짜별 독서 기록"></div>
+  <form id="record-form" novalidate>
+    <label for="amount">마지막으로 읽은 페이지 <span id="edit-book"></span></label>
+    <div class="record-input">
+      <input id="amount" type="number" inputmode="numeric" min="0" step="1" placeholder="45" required aria-describedby="edit-plan record-error">
+      <span id="edit-total"></span>
+    </div>
+    <p class="hint" id="edit-plan">45쪽까지 읽었다면 45를 입력하세요.</p>
+    <p class="field-note" id="record-error" role="status"></p>
+    <div class="record-actions">
+      <button id="clear-record" type="button" hidden>기록 삭제</button>
+      <button class="primary" type="submit">저장</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="bookmark-letter" aria-labelledby="bookmark-letter-title">
+  <h2 id="bookmark-letter-title">책갈피가 남긴 편지</h2>
+  <p id="bookmark-letter-progress" hidden></p>
+  <p>오늘은 여기까지. 다음에 펼칠 때도 이 자리를 기억하고 있을게요.</p>
+  <form method="dialog"><button type="submit" autofocus>편지 접기</button></form>
+</dialog>
+<dialog id="reading-prompt" aria-labelledby="reading-prompt-title">
+  <h2 id="reading-prompt-title">책 속 질문 한 장</h2>
+  <p id="reading-prompt-text" aria-live="polite"></p>
+  <form method="dialog">
+    <button type="button" id="next-reading-prompt">다른 질문</button>
+    <button type="submit" autofocus>덮기</button>
+  </form>
+</dialog>
+<script>
+const $ = selector => document.querySelector(selector);
+const storageKey = "reading-planner-dashboard";
+const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+let plan = saved.plan || null;
+const recordsByBook = saved.records || {};
+const shelf = saved.shelf || {};
+const readingBooks = saved.readingBooks || {};
+const recordGoals = saved.recordGoals || {};
+if (saved.recordFormat !== "last-page") {
+  // Convert older per-day counts to the last completed page for each date.
+  for (const history of Object.values(recordsByBook)) {
+    let page = 0;
+    for (const day of Object.keys(history).sort()) {
+      page += history[day];
+      history[day] = page;
+    }
+  }
+}
+let session = sessionStorage.getItem("reading-session") || crypto.randomUUID();
+sessionStorage.setItem("reading-session", session);
+const today = new Intl.DateTimeFormat("sv-SE", {timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).format();
+const asDate = value => new Date(value + "T00:00:00Z");
+const iso = date => date.toISOString().slice(0,10);
+const shift = (value, days) => {
+  const date = asDate(value);
+  date.setUTCDate(date.getUTCDate() + days);
+  return iso(date);
+};
+let month = asDate(readingBooks[plan?.isbn]?.lastMonth || today.slice(0,7) + "-01");
+let submittedGoal = readingBooks[plan?.isbn]?.goalText || "";
+let editDate;
+let activeSchedule = {};
+let records = {};
+let covered = 0;
+const save = () => localStorage.setItem(storageKey, JSON.stringify({plan, records:recordsByBook, shelf, readingBooks, recordGoals, recordFormat:"last-page"}));
+
+function calculate() {
+  records = plan ? (recordsByBook[plan.isbn] || {}) : {};
+  covered = Math.max(0, ...Object.values(records));
+  activeSchedule = {};
+  if (!plan) return "";
+  const target = plan.conditions.deadline;
+  const remaining = plan.total - covered;
+  if (remaining <= 0) return "완독했어요!";
+  // Keep the original schedule until the first record, then plan from actual progress.
+  if (!Object.keys(records).length && plan.schedule[0]?.date >= today) {
+    activeSchedule = Object.fromEntries(plan.schedule.map(row => [row.date, row.to_page - row.from_page + 1]));
+    return "예상 완독일 " + plan.schedule.at(-1).date;
+  }
+  let next = Object.hasOwn(records,today) ? shift(today,1) : today;
+  const available = date => !plan.conditions.weekdays_only || asDate(date).getUTCDay() % 6 !== 0;
+  const daysToTarget = [];
+  for (let day = next; target && day <= target; day = shift(day,1)) {
+    if (available(day) && !Object.hasOwn(records, day)) daysToTarget.push(day);
+  }
+  const cap = plan.conditions.daily_limit || null;
+  const originalPace = plan.schedule.length
+    ? Math.max(1, ...plan.schedule.map(row => row.to_page - row.from_page + 1))
+    : cap || remaining;
+  const required = daysToTarget.length ? Math.ceil(remaining / daysToTarget.length) : originalPace;
+  const pace = cap ? Math.min(required,cap) : required;
+  let unread = remaining;
+  while (unread > 0) {
+    if (available(next) && !Object.hasOwn(records,next)) {
+      const count = Math.min(unread,pace);
+      activeSchedule[next] = count;
+      unread -= count;
+    }
+    next = shift(next,1);
+  }
+  const finish = Object.keys(activeSchedule).at(-1);
+  return "예상 완독일 " + finish + (target && finish > target ? " · 목표일 " + target + " 이후" : "");
+}
+
+function plannedPages(book, day) {
+  const row = book.schedule.find(item => item.date === day);
+  return row ? row.to_page - row.from_page + 1 : null;
+}
+
+function rememberReadingBook() {
+  if (!plan) return;
+  const existing = readingBooks[plan.isbn];
+  const deadline = plan.conditions.deadline || null;
+  const dailyLimit = plan.conditions.daily_limit || null;
+  if (existing?.title === plan.title && existing?.total === plan.total
+      && existing.deadline === deadline && existing.dailyLimit === dailyLimit
+      && existing.weekdaysOnly === Boolean(plan.conditions.weekdays_only)
+      && JSON.stringify(existing.snapshot) === JSON.stringify(plan)) return;
+  readingBooks[plan.isbn] = {
+    ...existing, title:plan.title, total:plan.total, deadline, dailyLimit,
+    weekdaysOnly:Boolean(plan.conditions.weekdays_only), updatedAt:Date.now(), snapshot:plan,
+  };
+  // Recover saved targets only when the current plan still contains that date.
+  const goals = recordGoals[plan.isbn] ||= {};
+  for (const day of Object.keys(recordsByBook[plan.isbn] || {})) {
+    if (!Object.hasOwn(goals,day)) goals[day] = plannedPages(plan,day);
+  }
+  save();
+}
+
+function historyByDate() {
+  const days = new Map();
+  for (const [isbn, history] of Object.entries(recordsByBook)) {
+    const book = readingBooks[isbn] || shelf[isbn];
+    const total = book?.total ?? history[shelf[isbn]?.finishedOn];
+    let previous = 0;
+    for (const day of Object.keys(history).sort()) {
+      const page = history[day];
+      const read = page - previous;
+      const goal = recordGoals[isbn]?.[day] ?? null;
+      const mark = read > 0 && page === total ? "★"
+        : goal === null ? "–" : read === goal ? "○" : read < goal ? "△" : "♡";
+      if (!days.has(day)) days.set(day,[]);
+      days.get(day).push({isbn,title:book?.title,page,read,goal,mark});
+      previous = page;
+    }
+  }
+  return days;
+}
+
+const markLabels = {"○":"목표만큼 읽음", "△":"목표보다 적게 읽음", "♡":"목표보다 많이 읽음", "★":"완독", "–":"목표 기록 없음"};
+
+function renderCalendar() {
+  const fragment = document.createDocumentFragment();
+  const year = month.getUTCFullYear(), index = month.getUTCMonth();
+  const history = historyByDate();
+  $("#month").textContent = year + "년 " + (index + 1) + "월";
+  for (const name of ["일","월","화","수","목","금","토"]) {
+    const label = document.createElement("span");
+    label.className = "weekday";
+    label.textContent = name;
+    fragment.append(label);
+  }
+  for (let i=0; i<month.getUTCDay(); i++) fragment.append(document.createElement("span"));
+  const length = new Date(Date.UTC(year,index+1,0)).getUTCDate();
+  for (let number=1; number<=length; number++) {
+    const day = iso(new Date(Date.UTC(year,index,number)));
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "day";
+    button.classList.toggle("today", day === today);
+    const dailyHistory = history.get(day) || [];
+    const entry = dailyHistory.find(item => item.mark === "★") || dailyHistory.at(-1);
+    button.classList.toggle("logged", Boolean(entry));
+    button.classList.toggle("planned", Boolean(activeSchedule[day]));
+    button.disabled = (!plan && !entry) || day > today;
+    const heading = document.createElement("span");
+    heading.className = "day-heading";
+    const dayNumber = document.createElement("span");
+    dayNumber.className = "day-number";
+    dayNumber.textContent = String(number);
+    heading.append(dayNumber);
+    if (entry && entry.mark !== "–") {
+      const outline = {
+        "○":"M16 3.5A12.5 12.5 0 1 1 16 28.5A12.5 12.5 0 1 1 16 3.5",
+        "△":"M16 4L29 27H3Z",
+        "♡":"M16 28C12 24 3 18 3 11.5C3 5 12 3 16 9C20 3 29 5 29 11.5C29 18 20 24 16 28Z",
+        "★":"M16 2.5L20 10.5L29 12L22.5 18L24 27L16 23L8 27L9.5 18L3 12L12 10.5Z",
+      }[entry.mark];
+      const svgNS = "http://www.w3.org/2000/svg";
+      const mark = document.createElementNS(svgNS,"svg");
+      mark.classList.add("reading-mark");
+      mark.setAttribute("viewBox","0 0 32 32");
+      mark.setAttribute("aria-hidden","true");
+      const path = document.createElementNS(svgNS,"path");
+      path.setAttribute("d",outline);
+      mark.append(path);
+      heading.classList.add("has-mark");
+      heading.dataset.mark = entry.mark;
+      heading.append(mark);
+    }
+    button.append(heading);
+    const label = document.createElement("small");
+    let amount = "", state = "";
+    if (dailyHistory.length > 1) {
+      amount = dailyHistory.length + "권";
+      state = "기록";
+    } else if (entry) {
+      amount = entry.page + "쪽";
+      state = "까지";
+    } else if (activeSchedule[day]) {
+      amount = activeSchedule[day] + "쪽";
+      state = "예정";
+    }
+    if (amount) {
+      const quantity = document.createElement("span");
+      quantity.className = "day-amount";
+      quantity.textContent = amount;
+      const category = document.createElement("span");
+      category.className = "day-state";
+      category.textContent = state;
+      label.append(quantity,category);
+      button.append(label);
+    }
+    const reading = state === "까지" ? amount + state : [amount,state].filter(Boolean).join(" ");
+    button.setAttribute("aria-label",[day,reading,entry && markLabels[entry.mark]].filter(Boolean).join(" "));
+    button.onclick = () => openRecord(day);
+    fragment.append(button);
+  }
+  $("#calendar").replaceChildren(fragment);
+}
+
+function showCoverFallback(placeholder, title) {
+  placeholder.classList.add("cover-fallback");
+  const name = document.createElement("strong");
+  name.textContent = title || "도서";
+  const label = document.createElement("small");
+  label.textContent = "표지 이미지 미제공";
+  placeholder.replaceChildren(name,label);
+}
+
+function loadBookCover(image, volumeId, isbn, onMissing) {
+  let fallback = !volumeId;
+  const byIsbn = () => "/api/reading/isbn-cover/" + encodeURIComponent(isbn);
+  image.onerror = () => {
+    if (!fallback && isbn) {
+      fallback = true;
+      image.src = byIsbn();
+    } else {
+      onMissing();
+    }
+  };
+  image.src = fallback ? byIsbn() : "/api/reading/cover/" + encodeURIComponent(volumeId);
+}
+
+const roomScene = $(".room-scene");
+const sceneTransitions = {
+  book: {video:$("#room-motion"), opening:"opening", opened:"opened"},
+  shelf: {video:$("#shelf-motion"), opening:"shelf-opening", opened:"shelf-opened"},
+};
+let openingTimer;
+
+for (const [key, transition] of Object.entries(sceneTransitions)) {
+  const {video, opening} = transition;
+  transition.finish = () => {
+    if (roomScene.dataset.camera === opening) openRoom(key);
+  };
+  video.addEventListener("playing", () => {
+    if (roomScene.dataset.camera === opening) video.hidden = false;
+  });
+  video.addEventListener("ended", transition.finish);
+  video.addEventListener("error", transition.finish);
+}
+
+function playRoomTransition(key) {
+  openRoom(null);
+  const transition = sceneTransitions[key];
+  roomScene.dataset.camera = transition.opening;
+  openingTimer = setTimeout(transition.finish, 3500);
+  transition.video.play().catch(transition.finish);
+}
+
+function openRoom(key) {
+  if (key !== "playlist") stopPlaylistVideo();
+  clearTimeout(openingTimer);
+  for (const {video} of Object.values(sceneTransitions)) {
+    video.pause();
+    video.currentTime = 0;
+    video.hidden = true;
+  }
+  if (sceneTransitions[key]) roomScene.dataset.camera = sceneTransitions[key].opened;
+  else delete roomScene.dataset.camera;
+  document.querySelectorAll("[data-room]").forEach(button => {
+    const open = button.dataset.room === key;
+    button.setAttribute("aria-expanded", String(open));
+    document.getElementById(button.getAttribute("aria-controls")).hidden = !open;
+  });
+}
+
+function showBookPage(key) {
+  $("#room-book").dataset.page = key;
+  document.querySelectorAll("[data-book-page]").forEach(button => {
+    button.setAttribute("aria-pressed", String(button.dataset.bookPage === key));
+  });
+}
+
+let editionPage = 0;
+const wideEditionLayout = matchMedia("(min-width:851px) and (min-height:680px)");
+function layoutEditionPage() {
+  const editionsPerPage = wideEditionLayout.matches ? 8 : 4;
+  const choices = [...$("#choices").children];
+  const pageCount = Math.ceil(choices.length / editionsPerPage);
+  editionPage = Math.max(0, Math.min(editionPage, pageCount - 1));
+  choices.forEach((choice,index) => { choice.hidden = Math.floor(index / editionsPerPage) !== editionPage; });
+  $('[data-book-page="editions"]').hidden = !pageCount;
+  $("#edition-pages").hidden = pageCount <= 1;
+  $("#edition-page-count").textContent = (editionPage + 1) + " / " + pageCount;
+  $("#previous-editions").disabled = editionPage === 0;
+  $("#next-editions").disabled = editionPage + 1 >= pageCount;
+}
+wideEditionLayout.addEventListener("change", () => {
+  editionPage = 0;
+  layoutEditionPage();
+});
+
+document.querySelectorAll("[data-book-page]").forEach(button => {
+  button.onclick = () => showBookPage(button.dataset.bookPage);
+});
+$("#previous-editions").onclick = () => { editionPage--; layoutEditionPage(); };
+$("#next-editions").onclick = () => { editionPage++; layoutEditionPage(); };
+new MutationObserver(() => {
+  editionPage = 0;
+  layoutEditionPage();
+  if ($("#choices").childElementCount) showBookPage("editions");
+  else if ($("#room-book").dataset.page === "editions") showBookPage("goals");
+}).observe($("#choices"), {childList:true});
+
+document.querySelectorAll("[data-room]").forEach(button => {
+  button.onclick = () => {
+    const key = button.dataset.room;
+    const wasOpen = button.getAttribute("aria-expanded") === "true";
+    if (!wasOpen && sceneTransitions[key] && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      playRoomTransition(key);
+      return;
+    }
+    openRoom(wasOpen ? null : key);
+    if (wasOpen) return;
+    if (key === "playlist") renderReadingPlaylist();
+    if (key === "recommend" && !$("#recommend-books").childElementCount) $("#recommend").click();
+    if (key === "libraries") $("#library-room-hint").hidden = Boolean(plan || !$("#library-panel").hidden);
+    if (key === "libraries" && plan && $("#library-panel").hidden) $("#nearby-libraries").click();
+  };
+});
+document.querySelectorAll("[data-close-room]").forEach(button => {
+  button.onclick = () => {
+    const trigger = document.querySelector('[data-room][aria-expanded="true"]');
+    openRoom(null);
+    trigger?.focus({preventScroll:true});
+  };
+});
+
+$(".room-scene").addEventListener("click", event => {
+  if (event.target.closest(".open-book, .room-tray, [data-room], .secret-spot")) return;
+  openRoom(null);
+});
+
+$("#secret-bookmark").onclick = () => {
+  const progress = $("#bookmark-letter-progress");
+  progress.hidden = !plan;
+  progress.textContent = plan
+    ? "《" + plan.title + "》 · " + (covered ? covered + "쪽까지 읽었어요." : "첫 페이지를 기다리고 있어요.")
+    : "";
+  $("#bookmark-letter").showModal();
+};
+
+const readingPrompts = [
+  "이 책 속에서 하루를 보낼 수 있다면 어느 장면을 고를래요?",
+  "이 책에 제목을 하나 더 붙인다면 뭐라고 할래요?",
+  "책 속 인물 한 명에게 편지를 쓴다면 첫 문장은 뭘까요?",
+  "오래 기억하고 싶은 문장이 있다면, 왜 그 문장인가요?",
+  "이 책을 친구에게 건넬 때 어떤 한마디를 덧붙일래요?",
+];
+let promptIndex = Math.floor(Math.random() * readingPrompts.length);
+function turnReadingPrompt() {
+  $("#reading-prompt-text").textContent = readingPrompts[promptIndex];
+  promptIndex = (promptIndex + 1) % readingPrompts.length;
+}
+$("#secret-prompt-book").onclick = () => {
+  turnReadingPrompt();
+  $("#reading-prompt").showModal();
+};
+$("#next-reading-prompt").onclick = turnReadingPrompt;
+function closeOnBackdropClick(event) {
+  const dialog = event.currentTarget;
+  if (event.target !== dialog) return;
+  const bounds = dialog.getBoundingClientRect();
+  if (event.clientX < bounds.left || event.clientX > bounds.right
+      || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+}
+$("#reading-prompt").addEventListener("click", closeOnBackdropClick);
+$("#bookmark-letter").addEventListener("click", closeOnBackdropClick);
+
+let coverKey;
+function renderCover() {
+  const id = plan?.cover_id;
+  const isbn = plan?.isbn;
+  const key = (id || "") + ":" + (isbn || "");
+  if (coverKey === key) return;
+  coverKey = key;
+  const img = $("#cover");
+  const placeholder = $("#placeholder");
+  img.hidden = true;
+  placeholder.hidden = false;
+  document.documentElement.style.removeProperty("--paper");
+  document.documentElement.style.removeProperty("--accent");
+  img.onload = img.onerror = null;
+  img.removeAttribute("src");
+  if (!id && !isbn) return;
+  img.onload = () => {
+    img.hidden = false;
+    placeholder.hidden = true;
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 24;
+    const context = canvas.getContext("2d");
+    context.drawImage(img,0,0,24,24);
+    const bytes = context.getImageData(0,0,24,24).data;
+    const buckets = new Map();
+    for (let i=0; i<bytes.length; i+=4) {
+      const [r,g,b,a] = bytes.subarray(i,i+4);
+      if (a < 128 || Math.max(r,g,b)-Math.min(r,g,b)<25) continue;
+      const key = [r,g,b].map(c => c>>5).join(",");
+      const bucket = buckets.get(key) || [0,0,0,0];
+      bucket[0] += r; bucket[1] += g; bucket[2] += b; bucket[3]++;
+      buckets.set(key,bucket);
+    }
+    const best = [...buckets.values()].sort((a,b)=>b[3]-a[3])[0];
+    if (!best) return;
+    const color = best.slice(0,3).map(channel => channel/best[3]);
+    const rgb = color.map(channel => Math.round(channel)).join(",");
+    document.documentElement.style.setProperty("--paper", "color-mix(in srgb, rgb("+rgb+") 12%, white)");
+    document.documentElement.style.setProperty("--accent", "color-mix(in srgb, rgb("+rgb+") 48%, #111)");
+  };
+  loadBookCover(img, id, isbn, () => { img.hidden = true; placeholder.hidden = false; });
+}
+
+function updateShelf() {
+  if (!plan) return;
+  const completed = Object.entries(records).sort(([a],[b]) => a.localeCompare(b)).find(([,page]) => page >= plan.total);
+  const previous = shelf[plan.isbn];
+  if (completed && (!previous || previous.finishedOn !== completed[0])) {
+    shelf[plan.isbn] = {
+      isbn:plan.isbn, title:plan.title, authors:plan.authors || [],
+      publisher:plan.publisher, categories:plan.categories || [], language:plan.language,
+      cover_id:plan.cover_id, total:plan.total, finishedOn:completed[0],
+      completionOrder:Math.max(0,...Object.values(shelf).map(book => book.completionOrder || 0)) + 1,
+    };
+    save();
+  } else if (!completed && previous) {
+    delete shelf[plan.isbn];
+    save();
+  }
+}
+
+const synopsisCache = new Map();
+
+const readingSoundtracks = [
+  {
+    label:"긴장감 있는 영화 음악",
+    keywords:/추리|미스터리|스릴러|범죄|수사|살인|mystery|thriller|crime|detective/i,
+    tracks:[
+      ["The Game Is On","David Arnold & Michael Price"],
+      ["Hand Covers Bruise","Trent Reznor & Atticus Ross"],
+      ["On the Nature of Daylight","Max Richter"],
+      ["Lux Aeterna","Clint Mansell"],
+      ["Moonlight Sonata, I. Adagio sostenuto","Ludwig van Beethoven"],
+    ],
+  },
+  {
+    label:"넓고 몽환적인 영화 음악",
+    keywords:/우주|천문|미래|모험|판타지|과학|코스모스|science fiction|fantasy|astronomy|space/i,
+    tracks:[
+      ["Cornfield Chase","Hans Zimmer"],
+      ["First Step","Hans Zimmer"],
+      ["A Walk","Tycho"],
+      ["An Ending (Ascent)","Brian Eno"],
+      ["The Path of the Wind","Joe Hisaishi"],
+    ],
+  },
+  {
+    label:"따뜻하고 서정적인 연주곡",
+    keywords:/사랑|로맨스|가족|우정|동화|어린 왕자|어린왕자|romance|love|friendship|juvenile/i,
+    tracks:[
+      ["One Summer's Day","Joe Hisaishi"],
+      ["Merry-Go-Round of Life","Joe Hisaishi"],
+      ["Comptine d'un autre été, l'après-midi","Yann Tiersen"],
+      ["Clair de lune","Claude Debussy"],
+      ["Salut d'Amour","Edward Elgar"],
+    ],
+  },
+  {
+    label:"차분하고 사색적인 연주곡",
+    tracks:[
+      ["Gymnopédie No. 1","Erik Satie"],
+      ["Ambre","Nils Frahm"],
+      ["Near Light","Ólafur Arnalds"],
+      ["Spiegel im Spiegel","Arvo Pärt"],
+      ["Una Mattina","Ludovico Einaudi"],
+    ],
+  },
+];
+
+let playlistVersion = 0;
+let playlistVideoRequest;
+
+function stopPlaylistVideo() {
+  playlistVideoRequest?.abort();
+  playlistVideoRequest = null;
+  const player = $("#playlist-player");
+  player.hidden = true;
+  player.removeAttribute("src");
+  $("#playlist-player-area").hidden = true;
+}
+
+async function playPlaylistTrack(title, artist, searchUrl) {
+  stopPlaylistVideo();
+  const controller = new AbortController();
+  playlistVideoRequest = controller;
+  const status = $("#playlist-player-status");
+  $("#playlist-player-area").hidden = false;
+  $("#playlist-search-fallback").href = searchUrl;
+  status.textContent = "재생할 YouTube 영상을 찾는 중이에요.";
+  try {
+    const response = await fetch("/api/reading/playlist/video", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({title, artist}), signal:controller.signal,
+    });
+    if (!response.ok) throw Error();
+    const {video_id} = await response.json();
+    if (controller.signal.aborted) return;
+    if (!/^[A-Za-z0-9_-]{11}$/.test(video_id)) throw Error();
+    const player = $("#playlist-player");
+    player.title = title + " · YouTube 플레이어";
+    player.src = "https://www.youtube-nocookie.com/embed/" + video_id + "?autoplay=1&playsinline=1";
+    player.hidden = false;
+    status.textContent = title + " · " + artist;
+  } catch {
+    if (!controller.signal.aborted) status.textContent = "앱에서 재생할 영상을 찾지 못했어요. 아래 링크로 검색할 수 있어요.";
+  }
+}
+
+async function renderReadingPlaylist() {
+  const version = ++playlistVersion;
+  const book = plan;
+  const context = $("#playlist-context");
+  const list = $("#playlist-tracks");
+  list.replaceChildren();
+  if (!book) {
+    context.textContent = "책을 펼쳐 읽을 책을 고르면, 그 책에 어울리는 곡을 들을 수 있어요.";
+    return;
+  }
+
+  function show(description = "") {
+    const metadata = [book.title, ...(book.categories || []), description].join(" ");
+    const soundtrack = readingSoundtracks.find(item => item.keywords?.test(metadata)) || readingSoundtracks.at(-1);
+    context.textContent = "《" + displayBookTitle(book.title) + "》 · " + soundtrack.label;
+    list.replaceChildren(...soundtrack.tracks.map(([title,artist]) => {
+      const row = document.createElement("li");
+      const link = document.createElement("a");
+      const url = new URL("https://www.youtube.com/results");
+      url.searchParams.set("search_query", title + " " + artist);
+      link.href = url.href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.onclick = event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        playPlaylistTrack(title, artist, url.href);
+      };
+      const name = document.createElement("strong");
+      name.textContent = title;
+      const artistName = document.createElement("small");
+      artistName.textContent = artist;
+      const listen = document.createElement("span");
+      listen.className = "playlist-listen";
+      listen.textContent = "재생 ▷";
+      link.append(name,artistName,listen);
+      row.append(link);
+      return row;
+    }));
+  }
+
+  show();
+  if (!book.isbn) return;
+  try {
+    const description = await loadSynopsis(book.isbn);
+    if (description && version === playlistVersion && plan === book && !$("#room-playlist").hidden) {
+      const hadFocus = list.contains(document.activeElement);
+      if (!hadFocus && !playlistVideoRequest) show(description);
+    }
+  } catch {
+    // The title and categories already provide a usable playlist.
+  }
+}
+
+function loadSynopsis(isbn) {
+  if (!synopsisCache.has(isbn)) {
+    const request = fetch("/api/reading/synopsis/" + encodeURIComponent(isbn))
+      .then(response => {
+        if (!response.ok) throw Error();
+        return response.json();
+      })
+      .then(data => data.synopsis)
+      .catch(error => { synopsisCache.delete(isbn); throw error; });
+    synopsisCache.set(isbn,request);
+  }
+  return synopsisCache.get(isbn);
+}
+
+const synopsisPreview = $("#synopsis-preview");
+let activeSynopsis = null;
+
+function closeSynopsis() {
+  activeSynopsis?.trigger.setAttribute("aria-expanded","false");
+  activeSynopsis = null;
+  synopsisPreview.hidden = true;
+}
+
+function placeSynopsis() {
+  if (!activeSynopsis) return;
+  const {anchor,pinned} = activeSynopsis;
+  const rect = anchor.getBoundingClientRect();
+  const gap = 12;
+  const width = synopsisPreview.offsetWidth, height = synopsisPreview.offsetHeight;
+  const clamp = (value, limit, size) => Math.max(gap,Math.min(value,limit-size-gap));
+  let left, top;
+  if (pinned && innerWidth < 600) {
+    left = (innerWidth-width)/2;
+    top = innerHeight-height-gap;
+  } else if (rect.right + width + 2*gap <= innerWidth) {
+    left = rect.right + gap;
+    top = rect.top;
+  } else if (rect.left >= width + 2*gap) {
+    left = rect.left - width - gap;
+    top = rect.top;
+  } else {
+    left = rect.left + (rect.width-width)/2;
+    top = rect.top >= height + 2*gap ? rect.top - height - gap : rect.bottom + gap;
+  }
+  synopsisPreview.style.left = clamp(left,innerWidth,width) + "px";
+  synopsisPreview.style.top = clamp(top,innerHeight,height) + "px";
+}
+
+async function openSynopsis(book, anchor, trigger, pinned = false) {
+  if (pinned && activeSynopsis?.pinned && activeSynopsis.trigger === trigger) {
+    closeSynopsis();
+    return;
+  }
+  if (!pinned && activeSynopsis?.pinned) return;
+  closeSynopsis();
+  const current = {anchor,trigger,pinned};
+  activeSynopsis = current;
+  trigger.setAttribute("aria-expanded","true");
+  synopsisPreview.classList.toggle("is-pinned",pinned);
+  $("#synopsis-close").hidden = !pinned;
+  $("#synopsis-title").textContent = book.title;
+  const copy = $("#synopsis-copy");
+  copy.textContent = "책 소개를 불러오는 중…";
+  synopsisPreview.hidden = false;
+  placeSynopsis();
+  try {
+    const text = await loadSynopsis(book.isbn13);
+    if (activeSynopsis !== current) return;
+    copy.textContent = text || "등록된 책 소개가 없어요.";
+  } catch {
+    if (activeSynopsis !== current) return;
+    copy.textContent = "책 소개를 가져오지 못했어요.";
+  }
+  placeSynopsis();
+}
+
+$("#synopsis-close").onclick = closeSynopsis;
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeSynopsis();
+});
+document.addEventListener("pointerdown", event => {
+  if (activeSynopsis?.pinned && !synopsisPreview.contains(event.target) && !activeSynopsis.trigger.contains(event.target)) closeSynopsis();
+});
+window.addEventListener("resize", placeSynopsis);
+window.addEventListener("scroll", () => {
+  if (activeSynopsis?.pinned) placeSynopsis();
+  else closeSynopsis();
+}, {passive:true});
+
+function recommendationCover(book, placeholder, image, action) {
+  const cover = document.createElement("button");
+  cover.type = "button";
+  cover.className = "cover-choice";
+  cover.setAttribute("aria-label", book.title + " 목표에 담기");
+  cover.setAttribute("aria-controls",synopsisPreview.id);
+  cover.setAttribute("aria-expanded","false");
+  cover.onclick = () => { closeSynopsis(); action(); };
+  cover.append(placeholder,image);
+
+  const hideTransient = () => {
+    if (activeSynopsis?.trigger === cover && !activeSynopsis.pinned) closeSynopsis();
+  };
+  cover.onpointerenter = event => {
+    if (event.pointerType === "mouse") openSynopsis(book,cover,cover);
+  };
+  cover.onpointerleave = hideTransient;
+  cover.onfocus = () => {
+    if (cover.matches(":focus-visible")) openSynopsis(book,cover,cover);
+  };
+  cover.onblur = hideTransient;
+
+  const info = document.createElement("button");
+  info.type = "button";
+  info.textContent = "책 소개";
+  info.setAttribute("aria-controls",synopsisPreview.id);
+  info.setAttribute("aria-expanded","false");
+  info.onclick = () => openSynopsis(book,cover,info,true);
+  return {preview:cover,info};
+}
+
+function displayBookTitle(title) {
+  return title.replace(/(\([^()]+\))(?:\s*\1)+/g, "$1");
+}
+
+function bookTile(book, note, action) {
+  const tile = document.createElement("article");
+  tile.className = "book-tile";
+  const placeholder = document.createElement("span");
+  placeholder.className = "edition-cover edition-placeholder";
+  placeholder.textContent = "표지 불러오는 중";
+  const image = document.createElement("img");
+  image.className = "edition-cover";
+  image.alt = "";
+  image.hidden = true;
+  image.onload = () => { image.hidden = false; placeholder.hidden = true; };
+  const loadFallback = () => loadBookCover(
+    image, book.cover_id, book.isbn || book.isbn13, () => showCoverFallback(placeholder,book.title),
+  );
+  if (book.cover_url) {
+    image.onerror = loadFallback;
+    image.src = book.cover_url;
+  } else {
+    loadFallback();
+  }
+  const title = document.createElement("strong");
+  title.textContent = displayBookTitle(book.title);
+  const interactive = action ? recommendationCover(book,placeholder,image,action) : null;
+  if (interactive) tile.append(interactive.preview,title);
+  else tile.append(placeholder,image,title);
+  if (note) {
+    const detail = document.createElement("small");
+    detail.textContent = note;
+    tile.append(detail);
+  }
+  if (action) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "목표에 담기";
+    button.onclick = action;
+    const actions = document.createElement("div");
+    actions.className = "tile-actions";
+    actions.append(button,interactive.info);
+    tile.append(actions);
+  }
+  return tile;
+}
+
+function latestCompletedBooks() {
+  // Reverse insertion order resolves same-day ties in data saved before completionOrder.
+  return Object.values(shelf).reverse().sort((a,b) =>
+    b.finishedOn.localeCompare(a.finishedOn) ||
+    (b.completionOrder || 0) - (a.completionOrder || 0)
+  );
+}
+
+function renderGoalHistory() {
+  const ids = new Set([...Object.keys(readingBooks), ...Object.keys(shelf), ...Object.keys(recordsByBook)]);
+  const books = [...ids].map(isbn => {
+    const history = recordsByBook[isbn] || {};
+    const pages = Math.max(0,...Object.values(history));
+    const edition = readingBooks[isbn] || shelf[isbn] || {};
+    return {isbn, ...edition, pages};
+  }).sort((a,b) => Number(b.isbn === plan?.isbn) - Number(a.isbn === plan?.isbn)
+    || (b.updatedAt || 0) - (a.updatedAt || 0));
+  const completed = [];
+  const paused = [];
+  for (const book of books) {
+    const isComplete = Boolean(shelf[book.isbn] || book.total && book.pages >= book.total);
+    if (isComplete) {
+      const row = document.createElement("article");
+      row.className = "goal-history-card";
+      const title = document.createElement("strong");
+      title.textContent = displayBookTitle(book.title || "이름을 확인하지 못한 책");
+      title.title = title.textContent;
+      const label = document.createElement("small");
+      label.textContent = "완독";
+      row.append(title, label);
+      completed.push(row);
+    } else if (book.isbn !== plan?.isbn && /^\d{13}$/.test(book.isbn)) {
+      const note = document.createElement("button");
+      note.type = "button";
+      const title = document.createElement("strong");
+      title.textContent = book.title || "이름을 확인하지 못한 책";
+      const hint = document.createElement("small");
+      hint.textContent = (book.pages ? book.pages + "쪽까지 · " : "") + "이어서 읽기 →";
+      note.append(title, hint);
+      note.onclick = () => resumeGoal(book, note);
+      paused.push(note);
+    }
+  }
+  $("#goal-history-count").textContent = completed.length + "권";
+  $("#goal-history-empty").hidden = completed.length > 0;
+  $("#goal-history").replaceChildren(...completed);
+  $("#paused-count").textContent = paused.length || "";
+  $("#paused-empty").hidden = paused.length > 0;
+  $("#paused-goals").replaceChildren(...paused);
+}
+
+function savedGoalText(book) {
+  if (book.goalText) return book.goalText;
+  const parts = ["《" + book.title + "》"];
+  if (book.deadline) parts.push(book.deadline + "까지");
+  if (book.dailyLimit) parts.push("하루 " + book.dailyLimit + "쪽");
+  if (book.weekdaysOnly) parts.push("평일만");
+  return parts.join(" ");
+}
+
+async function resumeGoal(book, button) {
+  if (pending) return;
+  pending = true;
+  button.disabled = true;
+  const status = $("#goal-history-status");
+  status.textContent = "저장한 목표를 불러오는 중이에요.";
+  const snapshot = book.snapshot;
+  let title = book.title;
+  const newSession = crypto.randomUUID();
+  try {
+    if (!title) {
+      const response = await fetch("/api/reading/book-title/" + encodeURIComponent(book.isbn));
+      if (response.ok) title = (await response.json()).title;
+    }
+    if (!title) throw Error();
+    const response = await fetch("/api/reading/resume", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        session_id:newSession, isbn:book.isbn, title, total:book.total || null,
+        keyword:snapshot?.conditions?.keyword || title,
+        deadline:book.deadline || null, daily_limit:book.dailyLimit || null,
+        weekdays_only:book.weekdaysOnly || false, authors:snapshot?.authors || [],
+        publisher:snapshot?.publisher || null, cover_id:snapshot?.cover_id || null,
+        categories:snapshot?.categories || [], language:snapshot?.language || null,
+      }),
+    });
+    if (!response.ok) throw Error();
+    openRoom("book");
+    showBookPage("goals");
+    session = newSession;
+    sessionStorage.setItem("reading-session",session);
+    status.textContent = "";
+    if (snapshot) {
+      plan = snapshot;
+      $("#choices").replaceChildren();
+      $("#goal-followup").hidden = true;
+      $("#library-panel").hidden = true;
+      $("#reply").textContent = "";
+      submittedGoal = savedGoalText(book);
+      $("#goal").value = submittedGoal;
+      const lastRecordDay = Object.keys(recordsByBook[book.isbn] || {}).sort().at(-1);
+      const savedMonth = book.lastMonth || (lastRecordDay ? lastRecordDay.slice(0,7) + "-01" : null);
+      if (savedMonth) month = asDate(savedMonth);
+      save();
+      render();
+    } else {
+      pending = false;
+      await turn("ISBN " + book.isbn);
+    }
+  } catch {
+    status.textContent = "이 목표를 불러오지 못했어요. 다시 시도해 주세요.";
+  } finally {
+    pending = false;
+    button.disabled = false;
+  }
+}
+
+function renderShelf() {
+  const books = latestCompletedBooks();
+  $("#shelf-count").textContent = books.length + "권";
+  $("#shelf-empty").hidden = books.length > 0;
+  $("#shelf-books").replaceChildren(...books.map(book => bookTile(book,book.finishedOn + " 완독")));
+}
+
+$("#recommend").onclick = async () => {
+  const button = $("#recommend");
+  button.disabled = true;
+  $("#recommend-status").textContent = "추천 도서를 찾는 중이에요.";
+  closeSynopsis();
+  $("#recommend-books").replaceChildren();
+  const completed = latestCompletedBooks();
+  const reference = completed[0] || plan;
+  const seen = plan ? [plan, ...completed] : completed;
+  if (!reference) {
+    $("#recommend-status").textContent = "읽을 책을 고르면 그 책과 관련된 도서를 추천해요.";
+    button.disabled = false;
+    return;
+  }
+  try {
+    const response = await fetch("/api/reading/recommendations", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        reference_isbn:reference.isbn, reference_title:reference.title, author:reference.authors?.[0] || "",
+        language:/^[a-z]{2}$/.test(reference?.language || "") ? reference.language : null,
+        exclude_isbns:seen.map(book=>book.isbn).slice(0,200),
+        exclude_titles:seen.map(book=>book.title).slice(0,200),
+      }),
+    });
+    if (!response.ok) throw Error();
+    const {books} = await response.json();
+    $("#recommend-status").textContent = books.length
+      ? "《" + reference.title + "》와 관련된 책을 찾았어요."
+      : "《" + reference.title + "》의 연관 도서를 찾지 못했어요.";
+    $("#recommend-books").replaceChildren(...books.map(book => bookTile(book,null,() => {
+      $("#goal").value = "《" + [book.authors?.[0],book.title].filter(Boolean).join(" ") + "》 읽고 싶어. ";
+      openRoom("book");
+      showBookPage("goals");
+      $("#goal").focus({preventScroll:true});
+    })));
+  } catch {
+    $("#recommend-status").textContent = "추천 도서를 가져오지 못했어요. 다시 시도해주세요.";
+  } finally {
+    button.disabled = false;
+  }
+};
+
+function renderGoal() {
+  $("#goal-plan").hidden = !plan;
+  if (!plan) return;
+  const days = Object.keys(activeSchedule);
+  const amounts = Object.values(activeSchedule);
+  const target = plan.conditions.deadline;
+  const finish = days.at(-1);
+  $("#goal-date-label").textContent = target ? "완독 목표일" : finish ? "예상 완독일" : "완독일";
+  $("#goal-date").textContent = target || finish || shelf[plan.isbn]?.finishedOn || "—";
+  $("#goal-days").textContent = days.length + "일";
+  const low = Math.min(...amounts), high = Math.max(...amounts);
+  $("#goal-pace").textContent = !amounts.length ? "—" : low === high ? high + "쪽" : low + "–" + high + "쪽";
+}
+
+function render() {
+  let summary = calculate();
+  rememberReadingBook();
+  updateShelf();
+  if (plan && covered >= plan.total) {
+    plan = null;
+    session = crypto.randomUUID();
+    sessionStorage.setItem("reading-session", session);
+    $("#goal").value = "";
+    submittedGoal = "";
+    $("#reply").textContent = "완독한 책을 책장에 저장했어요.";
+    $("#choices").replaceChildren();
+    $("#goal-followup").hidden = true;
+    $("#library-panel").hidden = true;
+    save();
+    summary = calculate();
+  }
+  $("#book").classList.toggle("is-empty", !plan);
+  $("#title").textContent = plan?.title || "읽을 책 고르기";
+  $("#change-edition").hidden = !plan;
+  $("#nearby-libraries").hidden = !plan;
+  $("#save-server-plan").hidden = !plan;
+  $("#author").textContent = plan?.authors?.join(", ") || "";
+  $("#summary").textContent = plan ? plan.total + "쪽 · " + summary : "독서 목표에 책 제목을 입력하세요.";
+  $("#book-progress").hidden = !plan;
+  $("#progress").textContent = plan ? covered >= plan.total ? "완독했어요" : "다음은 " + (covered+1) + "쪽" : "";
+  $("#progress-count").textContent = plan ? covered + " / " + plan.total + "쪽" : "";
+  $("#progress-bar").max = plan?.total || 1;
+  $("#progress-bar").value = covered;
+  renderCover();
+  renderCalendar();
+  renderGoal();
+  renderGoalHistory();
+  renderShelf();
+}
+
+function showFieldError(field, notice, message = "") {
+  notice.textContent = message;
+  if (message) {
+    field.setAttribute("aria-invalid", "true");
+    field.focus();
+  } else {
+    field.removeAttribute("aria-invalid");
+  }
+}
+
+function openRecord(day) {
+  editDate = day;
+  $("#edit-date").textContent = new Intl.DateTimeFormat("ko-KR", {
+    dateStyle:"long", timeZone:"UTC",
+  }).format(asDate(day));
+  const history = historyByDate().get(day) || [];
+  const rows = history.map(entry => {
+    const row = document.createElement("div");
+    row.className = "day-history";
+    const title = document.createElement("strong");
+    title.textContent = (entry.title || "이름을 확인하지 못한 책") + " · " + entry.page + "쪽까지";
+    if (!entry.title) restoreHistoricTitle(entry, title);
+    const summary = document.createElement("small");
+    const target = entry.goal === null ? "" : " / 목표 " + entry.goal + "쪽";
+    summary.textContent = entry.mark + " " + markLabels[entry.mark] + " · 읽은 분량 " + entry.read + "쪽" + target;
+    row.append(title,summary);
+    return row;
+  });
+  $("#record-history").replaceChildren(...rows);
+  $("#record-form").hidden = !plan;
+  if (plan) {
+    $("#edit-book").textContent = "· " + plan.title;
+    $("#edit-total").textContent = "/ " + plan.total + "쪽";
+    $("#amount").value = records[day] ?? "";
+    $("#amount").max = plan.total;
+    $("#clear-record").hidden = !Object.hasOwn(records,day);
+    showFieldError($("#amount"), $("#record-error"));
+  }
+  $("#editor").showModal();
+}
+
+async function restoreHistoricTitle(entry, label) {
+  try {
+    const response = await fetch("/api/reading/book-title/" + encodeURIComponent(entry.isbn));
+    if (!response.ok) return;
+    const {title} = await response.json();
+    if (!title) return;
+    readingBooks[entry.isbn] ||= {title};
+    save();
+    label.textContent = title + " · " + entry.page + "쪽까지";
+    renderGoalHistory();
+  } catch {
+    // Keep the page count visible even when the title lookup fails.
+  }
+}
+
+$("#record-form").onsubmit = event => {
+  event.preventDefault();
+  const field = $("#amount");
+  const error = $("#record-error");
+  if (field.validity.badInput || field.validity.stepMismatch) {
+    showFieldError(field, error, "페이지 번호를 정수로 입력해 주세요.");
+    return;
+  }
+  if (!field.value) {
+    showFieldError(field, error, "마지막으로 읽은 페이지를 입력해 주세요.");
+    return;
+  }
+  const page = Number(field.value);
+  let previousPage = 0;
+  let nextPage = plan.total;
+  for (const [day, recordedPage] of Object.entries(records)) {
+    if (day < editDate) previousPage = Math.max(previousPage, recordedPage);
+    if (day > editDate) nextPage = Math.min(nextPage, recordedPage);
+  }
+  if (!Number.isInteger(page) || page < previousPage || page > nextPage) {
+    showFieldError(field, error, previousPage + "~" + nextPage + " 사이의 페이지를 입력해 주세요.");
+    return;
+  }
+  const goals = recordGoals[plan.isbn] ||= {};
+  if (!Object.hasOwn(goals,editDate)) {
+    goals[editDate] = activeSchedule[editDate] ?? plannedPages(plan,editDate);
+  }
+  records[editDate] = page;
+  recordsByBook[plan.isbn] = records;
+  if (!$("#choices").children.length) $("#reply").textContent = "";
+  save();
+  $("#editor").close();
+  render();
+};
+$("#clear-record").onclick = () => {
+  delete records[editDate];
+  if (recordGoals[plan.isbn]) delete recordGoals[plan.isbn][editDate];
+  save();
+  $("#editor").close();
+  render();
+};
+$("#close-editor").onclick = () => $("#editor").close();
+for (const [selector, offset] of [["#prev",-1],["#next",1]]) {
+  $(selector).onclick = () => {
+    month.setUTCMonth(month.getUTCMonth()+offset);
+    if (plan && readingBooks[plan.isbn]) {
+      readingBooks[plan.isbn].lastMonth = iso(month);
+      save();
+    }
+    renderCalendar();
+  };
+}
+
+function coordinates(library) {
+  const lat = Number(library.latitude), lng = Number(library.longitude);
+  return lat >= 33 && lat <= 39 && lng >= 124 && lng <= 132 ? {lat,lng} : null;
+}
+
+function distanceKm(origin, point) {
+  if (!point) return Infinity;
+  const rad = degrees => degrees * Math.PI / 180;
+  const haversine = Math.sin(rad(point.lat-origin.lat)/2) ** 2
+    + Math.cos(rad(origin.lat)) * Math.cos(rad(point.lat)) * Math.sin(rad(point.lng-origin.lng)/2) ** 2;
+  return 2 * 6371 * Math.asin(Math.min(1,Math.sqrt(haversine)));
+}
+
+function renderLibraries(data, location, locationNote) {
+  const results = (data.libraries?.libraries || []).map(library => {
+    const point = coordinates(library);
+    return {library, point, distance:location ? distanceKm(location,point) : Infinity};
+  });
+  if (location) results.sort((a,b) => a.distance === b.distance ? 0 : a.distance-b.distance);
+  const visibleResults = results.slice(0, 5);
+  const cards = visibleResults.map(({library,point,distance}) => {
+    const card = document.createElement("article");
+    card.className = "library";
+    const link = document.createElement("a");
+    const nameOrLibrary = library.name || "도서관";
+    link.href = point
+      ? "https://map.kakao.com/link/map/" + encodeURIComponent(nameOrLibrary.replaceAll(",", " ")) + "," + point.lat + "," + point.lng
+      : "https://map.kakao.com/link/search/" + encodeURIComponent(library.address || nameOrLibrary);
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.setAttribute("aria-label", nameOrLibrary + " 카카오맵에서 열기");
+    const name = document.createElement("strong");
+    name.textContent = nameOrLibrary;
+    const address = document.createElement("p");
+    address.textContent = library.address || "";
+    const map = document.createElement("p");
+    map.textContent = Number.isFinite(distance) ? "직선거리 " + distance.toFixed(1) + " km · 카카오맵에서 보기 ↗" : "카카오맵에서 보기 ↗";
+    link.append(name, address, map);
+    const status = document.createElement("button");
+    status.type = "button";
+    status.textContent = "대출 상태 확인";
+    status.onclick = async () => {
+      status.disabled = true;
+      status.textContent = "확인 중…";
+      try {
+        const response = await fetch("/api/reading/loan/" + encodeURIComponent(data.libraries.isbn13) + "/" + encodeURIComponent(library.library_code));
+        if (!response.ok) throw Error();
+        const loan = (await response.json()).loan_available;
+        status.textContent = loan === null ? "상태 미확인 · 다시 확인" : loan ? "대출 가능" : "대출 불가";
+        status.disabled = loan !== null;
+      } catch {
+        status.textContent = "다시 확인";
+        status.disabled = false;
+      }
+    };
+    card.append(link, status);
+    return card;
+  });
+  $("#libraries").classList.toggle("nearby", cards.length > 0);
+  $("#libraries").replaceChildren(...cards);
+  const nearbySummary = cards.length ? (location ? "가까운 " : "목록에서 ") + cards.length + "곳을 표시했어요." : "";
+  $("#library-summary").textContent = [data.library_message, nearbySummary, locationNote].filter(Boolean).join(" ");
+  const regionPrompt = data.needs_library_region ? "지역 이름을 입력하거나 내 위치로 찾아보세요." : "";
+  const isbn = data.selected_isbn || data.plan?.isbn || plan?.isbn;
+  if (regionPrompt) {
+    $("#library-summary").textContent = regionPrompt + " 예) 대구, 경기도";
+  }
+  const useLocation = $("#library-use-location");
+  useLocation.hidden = !regionPrompt || !isbn;
+  useLocation.onclick = () => turn("ISBN " + isbn + " 전국 도서관", true);
+  $("#library-panel").hidden = !data.library_message && !regionPrompt;
+  $("#library-room-hint").hidden = Boolean(plan || data.library_message || regionPrompt);
+}
+
+function getLocation() {
+  return new Promise(resolve => {
+    if (!navigator.geolocation) return resolve(null);
+    navigator.geolocation.getCurrentPosition(
+      ({coords}) => resolve({lat:coords.latitude,lng:coords.longitude}),
+      () => resolve(null),
+      {timeout:8000, maximumAge:300000},
+    );
+  });
+}
+
+const planManager = $("#plan-manager");
+const serverPlanForm = $("#server-plan-form");
+const serverPlanStatus = $("#plan-manager-status");
+let editedPlan;
+
+async function planRequest(path = "", method = "GET", payload) {
+  const response = await fetch("/api/plans" + path, {
+    method,
+    ...(payload ? {headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload)} : {}),
+  });
+  if (response.status === 422) throw Error("시작일, 종료일, 독서 시각과 분량을 확인해주세요.");
+  if (!response.ok) throw Error("계획을 처리하지 못했어요. 다시 시도해주세요.");
+  return response.status === 204 ? null : response.json();
+}
+
+function editServerPlan(item) {
+  editedPlan = item;
+  for (const field of serverPlanForm.elements) {
+    if (field.name) field.value = item[field.name] ?? "";
+  }
+  serverPlanForm.hidden = false;
+  serverPlanForm.elements.title.focus();
+}
+
+async function refreshServerPlans() {
+  const items = await planRequest();
+  const list = $("#server-plan-list");
+  list.replaceChildren();
+  if (!items.length) {
+    list.textContent = "저장한 계획이 없어요.";
+    return;
+  }
+  for (const item of items) {
+    const row = document.createElement("article");
+    row.className = "saved-plan-row";
+    const title = document.createElement("strong");
+    title.textContent = item.title;
+    const period = document.createElement("span");
+    const readTime = item.start_time ? " · " + item.start_time.slice(0,5) + "–" + item.end_time.slice(0,5) : "";
+    period.textContent = item.start_date + " ~ " + item.end_date + readTime + " · " + item.total_pages + "쪽" +
+      (item.daily_pages ? " · 하루 " + item.daily_pages + "쪽" : "");
+    const stamp = document.createElement("small");
+    stamp.textContent = "저장 " + new Intl.DateTimeFormat("ko-KR", {
+      dateStyle:"short", timeStyle:"short", timeZone:"Asia/Seoul",
+    }).format(new Date(item.created_at));
+    const actions = document.createElement("div");
+    const edit = document.createElement("button");
+    edit.textContent = "상세·수정";
+    edit.onclick = async () => {
+      try { editServerPlan(await planRequest("/" + item.plan_id)); }
+      catch (error) { serverPlanStatus.textContent = error.message; }
+    };
+    const remove = document.createElement("button");
+    remove.textContent = "삭제";
+    remove.onclick = async () => {
+      if (!confirm("이 독서 계획을 삭제할까요?")) return;
+      try {
+        await planRequest("/" + item.plan_id, "DELETE");
+        if (editedPlan?.plan_id === item.plan_id) serverPlanForm.hidden = true;
+        await refreshServerPlans();
+        serverPlanStatus.textContent = "저장한 계획을 삭제했어요.";
+      } catch (error) { serverPlanStatus.textContent = error.message; }
+    };
+    actions.append(edit,remove);
+    row.append(title,period,stamp,actions);
+    list.append(row);
+  }
+}
+
+function openPlanManager() {
+  serverPlanStatus.textContent = "";
+  $("#server-plan-list").textContent = "목록을 불러오는 중이에요.";
+  serverPlanForm.hidden = true;
+  planManager.showModal();
+  refreshServerPlans().catch(error => { serverPlanStatus.textContent = error.message; });
+}
+
+$("#open-plan-manager").onclick = openPlanManager;
+$("#close-plan-manager").onclick = () => planManager.close();
+$("#save-server-plan").onclick = () => {
+  if (!plan) return;
+  openPlanManager();
+  editServerPlan({
+    title:plan.title, isbn:plan.isbn, start_date:plan.schedule[0]?.date || today,
+    end_date:plan.conditions.deadline || plan.schedule.at(-1)?.date || today,
+    total_pages:plan.total, daily_pages:plan.conditions.daily_limit,
+  });
+};
+serverPlanForm.onsubmit = async event => {
+  event.preventDefault();
+  const payload = Object.fromEntries(new FormData(serverPlanForm));
+  payload.isbn = editedPlan?.isbn || null;
+  payload.total_pages = Number(payload.total_pages);
+  payload.daily_pages = Number(payload.daily_pages) || null;
+  payload.start_time ||= null;
+  payload.end_time ||= null;
+  const submit = serverPlanForm.querySelector("button[type=submit]");
+  submit.disabled = true;
+  try {
+    const id = editedPlan?.plan_id;
+    const saved = await planRequest(id ? "/" + id : "", id ? "PUT" : "POST", payload);
+    serverPlanForm.hidden = true;
+    await refreshServerPlans();
+    const count = saved.overlapping_plan_ids.length;
+    serverPlanStatus.textContent = count
+      ? "저장했어요. 기존 계획 " + count + "건과 독서 일정이 겹쳐요." : "독서 계획을 저장했어요.";
+  } catch (error) { serverPlanStatus.textContent = error.message; }
+  finally { submit.disabled = false; }
+};
+
+const traceStages = {
+  analyze:"요청 분석", plan:"작업 계획", execute:"Tool 실행",
+  judge:"조건 판단", replan:"재계획", respond:"응답 작성",
+  library:"도서관 조회", library_after_plan:"계획의 도서관 조회",
+};
+const traceTools = {search_books:"도서 후보 검색",get_book_details:"판본 상세 조회",find_libraries:"소장 도서관 검색"};
+function updateTrace(records) {
+  const list = $("#trace-events");
+  list.replaceChildren();
+  $("#trace-notice").textContent = records.length ? "" : "저장된 실행 이력을 확인할 수 없어요.";
+  for (const record of records) {
+    const data = record.payload;
+    let text = "";
+    if (record.event === "stage.started") text = (traceStages[data.stage] || data.stage) + " 시작";
+    if (record.event === "stage.finished") text = (traceStages[data.stage] || data.stage) + " 완료 · " + data.duration_ms + "ms";
+    if (record.event === "stage.failed") text = (traceStages[data.stage] || data.stage) + " 실패";
+    if (record.event === "plan.created") text = (data.replan ? "재계획" : "계획") + " · " +
+      (data.tools.map(tool => traceTools[tool] || tool).join(", ") || "Tool 호출 없음");
+    if (record.event === "tool.started") text = (traceTools[data.tool] || data.tool) + " 호출";
+    if (record.event === "tool.finished") {
+      const reason = /KEY|CONFIG/.test(data.code || "") ? "API 키 설정을 확인해주세요." : data.code || "조회 오류";
+      text = (traceTools[data.tool] || data.tool) +
+        (data.ok ? " 성공" : " 실패 · " + reason) + " · " + data.duration_ms + "ms";
+    }
+    if (record.event === "model.intent" && data.status === "not_configured") {
+      text = "OpenAI API 키가 설정되지 않아 기본 규칙으로 요청을 분석했어요.";
+    }
+    if (!text) continue;
+    const row = document.createElement("li");
+    row.textContent = text;
+    if (data.replan || data.stage === "replan") row.className = "trace-replan";
+    list.append(row);
+  }
+}
+
+let pending = false;
+async function turn(message, nearby = false) {
+  if (pending) return;
+  pending = true;
+  $("#submit-goal").disabled = true;
+  $("#reply").textContent = "독서 계획을 확인하는 중이에요.";
+  $("#reading-trace").hidden = true;
+  try {
+    const ask = async text => {
+      const response = await fetch("/api/reading/turn", {
+        method:"POST", headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({session_id:session,message:text})
+      });
+      if (!response.ok) throw Error();
+      return response.json();
+    };
+    const location = nearby ? await getLocation() : null;
+    let data = await ask(message);
+    let trace = data.events || [];
+    if (message === "판본 바꾸기" && plan && !data.choices.length) {
+      const parts = ["《" + (plan.conditions.keyword || plan.title).replace(/[《》]/g, "") + "》"];
+      if (plan.conditions.deadline) parts.push(plan.conditions.deadline + "까지");
+      if (plan.conditions.daily_limit) parts.push("하루 " + plan.conditions.daily_limit + "쪽");
+      if (plan.conditions.weekdays_only) parts.push("평일만");
+      data = await ask(parts.join(" "));
+      trace = trace.concat(data.events || []);
+    }
+    updateTrace(trace);
+    $("#reading-trace").hidden = false;
+    $("#reading-trace").open = trace.some(event => event.payload.replan
+      || event.event === "tool.finished" && !event.payload.ok);
+    $("#goal-followup").hidden = !data.needs_goal;
+    const reply = data.message.replace(/\s*\(\d{13}\)/g, "");
+    const excluded = reply.indexOf("\n\n제외한 후보");
+    $("#plan-rationale").hidden = !data.plan;
+    $("#plan-rationale-text").textContent = data.plan
+      ? (excluded >= 0 ? reply.slice(0,excluded) : reply) : "";
+    const libraryNote = !nearby && (data.needs_library_region || data.library_message)
+      ? "도서관 정보는 ‘내 주변 도서관’에서 확인할 수 있어요." : "";
+    $("#reply").textContent = data.plan
+      ? excluded >= 0 ? reply.slice(excluded).trim() : libraryNote
+      : data.needs_library_region || data.library_message && data.message === data.library_message ? libraryNote
+      : data.choices.length && !data.needs_pages ? "읽을 판본을 골라주세요." : reply;
+    const choices = data.choices.map((book,index) => {
+      const choice = document.createElement("button");
+      choice.type = "button";
+      choice.className = "edition";
+      const placeholder = document.createElement("span");
+      placeholder.className = "edition-cover edition-placeholder";
+      placeholder.textContent = "표지 불러오는 중";
+      choice.append(placeholder);
+      if (book.isbn13) {
+        const cover = document.createElement("img");
+        cover.className = "edition-cover";
+        cover.alt = "";
+        cover.hidden = true;
+        cover.onload = () => { cover.hidden = false; placeholder.hidden = true; };
+        loadBookCover(cover, book.cover_id, book.isbn13, () => showCoverFallback(placeholder,book.title));
+        choice.append(cover);
+      }
+      const meta = document.createElement("span");
+      meta.className = "edition-meta";
+      const title = document.createElement("strong");
+      title.textContent = book.title;
+      title.title = book.title;
+      meta.append(title);
+      if (book.publisher) {
+        const publisher = document.createElement("small");
+        publisher.textContent = book.publisher;
+        meta.append(publisher);
+      }
+      choice.append(meta);
+      choice.onclick = () => turn((index+1)+"번");
+      return choice;
+    });
+    $("#choices").replaceChildren(...choices);
+    if (message === "판본 바꾸기" && choices.length) {
+      showBookPage("editions");
+      choices[0].focus({preventScroll:true});
+    }
+    const locationNote = nearby
+      ? location ? "" : "내 위치를 확인할 수 없어 전국 검색 순서로 표시했어요."
+      : "";
+    renderLibraries(data, location, locationNote);
+    if (data.plan) {
+      plan = data.plan;
+      rememberReadingBook();
+      const savedBook = readingBooks[plan.isbn];
+      if (submittedGoal) savedBook.goalText = submittedGoal;
+      savedBook.lastMonth = iso(month);
+      save();
+      render();
+    }
+  } catch {
+    $("#reply").textContent = "요청을 처리하지 못했어요. 서버가 실행 중인지 확인하고 다시 시도해주세요.";
+  } finally {
+    pending = false;
+    $("#submit-goal").disabled = false;
+  }
+}
+$("#change-edition").onclick = () => turn("판본 바꾸기");
+$("#nearby-libraries").onclick = () => {
+  if (!plan) return;
+  openRoom("libraries");
+  turn("ISBN " + plan.isbn + " 전국 도서관", true);
+};
+$("#goal").onkeydown = event => {
+  if (event.key === "Enter" && !event.shiftKey && !event.isComposing && event.keyCode !== 229) {
+    event.preventDefault();
+    $("#goal-form").requestSubmit();
+  }
+};
+for (const preset of document.querySelectorAll(".goal-presets button")) {
+  preset.onclick = () => turn(preset.dataset.goal);
+}
+$("#goal-amount").addEventListener("input", () => showFieldError($("#goal-amount"), $("#goal-detail-error")));
+$("#goal-detail-form").onsubmit = event => {
+  event.preventDefault();
+  const field = $("#goal-amount");
+  const amount = Number(field.value);
+  const unit = $("#goal-unit").value;
+  const maximum = {주:52, 일:366, 쪽:99999, 장:99999}[unit];
+  if (!Number.isInteger(amount) || amount < 1 || amount > maximum) {
+    showFieldError(field, $("#goal-detail-error"), "1에서 " + maximum + " 사이의 숫자를 입력해 주세요.");
+    return;
+  }
+  showFieldError(field, $("#goal-detail-error"));
+  turn(unit === "주" || unit === "일" ? amount + unit + " 안에" : "하루 " + amount + unit);
+};
+$("#goal").addEventListener("input", () => showFieldError($("#goal"), $("#goal-error")));
+$("#amount").addEventListener("input", () => showFieldError($("#amount"), $("#record-error")));
+$("#goal-form").onsubmit = event => {
+  event.preventDefault();
+  const field = $("#goal");
+  const message = field.value.trim().replace(/\s+/g, " ");
+  if (!message) {
+    showFieldError(field, $("#goal-error"), "책 제목이나 독서 목표를 입력해 주세요.");
+    return;
+  }
+  showFieldError(field, $("#goal-error"));
+  if (!pending) submittedGoal = message;
+  turn(message);
+};
+$("#reset-reading").onclick = () => {
+  if (!window.confirm("이 브라우저의 독서 계획, 달력 기록, 완독 책장을 모두 지울까요?")) return;
+  localStorage.removeItem(storageKey);
+  sessionStorage.removeItem("reading-session");
+  window.location.reload();
+};
+$("#goal").value = submittedGoal;
+render();
+</script>
+</body>
+</html>
